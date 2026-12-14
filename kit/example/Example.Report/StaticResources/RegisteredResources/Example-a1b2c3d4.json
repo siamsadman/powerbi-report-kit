@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/powerbi-desktop-samples/main/Report%20Theme%20JSON%20Schema/reportThemeSchema-2.155.json",
+  "name": "Example-a1b2c3d4.json",
+  "dataColors": [
+    "#0F6CBD",
+    "#C94F16",
+    "#2B7A5B",
+    "#7A4FB5",
+    "#B98900",
+    "#5B6770"
+  ],
+  "good": "#1A7F37",
+  "neutral": "#B98900",
+  "bad": "#B42318",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontSize": 12
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "strokeWidth": 2
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{{sidebar}}"/><stop offset="1" stop-color="{{bandEnd}}"/></linearGradient>
+    <radialGradient id="a"><stop offset="0" stop-color="{{glowA}}" stop-opacity="0.7"/><stop offset="1" stop-color="{{glowA}}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b"><stop offset="0" stop-color="{{glowB}}" stop-opacity="0.5"/><stop offset="1" stop-color="{{glowB}}" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><rect width="1280" height="176"/></clipPath>
+  </defs>
+  <rect width="1280" height="720" fill="{{canvas}}"/>
+  <rect width="1280" height="176" fill="url(#band)"/>
+  <g clip-path="url(#c)">
+    <ellipse cx="820" cy="0" rx="420" ry="190" fill="url(#a)"/>
+    <ellipse cx="200" cy="190" rx="360" ry="110" fill="url(#b)"/>
+  </g>
+  <!-- Logo: replace with the company's -->
+  <g transform="translate(24 22)"><rect width="48" height="48" rx="13" fill="#ffffff" fill-opacity="0.14"/><path d="M24 17c-4-5-13-3-13 6 0 8 6 14 9 14 2 0 2-1 4-1s2 1 4 1c3 0 9-6 9-14 0-9-9-11-13-6z" fill="#ffffff"/><path d="M24 15c0-4 3-7 7-7 0 4-3 7-7 7z" fill="{{glowB}}"/></g>
+</svg>

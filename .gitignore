@@ -1,0 +1,26 @@
+# Loaded data and personal settings of Power BI Desktop. Never commit these.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Your own files, so they don't get published by accident.
+# Using Git for your own reports, in a private repository? Delete the lines you don't need.
+/Data/
+/Outputs/
+/my-rules.md
+
+# Passwords and keys
+.env
+.env.*
+
+# Personal settings of AI tools
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Made by the update script
+/kit-before-*.zip
+
+# Windows, Mac and Office leftovers
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*

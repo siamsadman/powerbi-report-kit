@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Signature"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4fbf8d48-81d8-42b8-9e7b-98b0d8d28620"
+  }
+}

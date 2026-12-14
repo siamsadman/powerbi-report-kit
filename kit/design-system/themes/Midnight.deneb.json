@@ -1,0 +1,38 @@
+{
+  "view": {
+    "stroke": "transparent"
+  },
+  "font": "Segoe UI",
+  "background": "transparent",
+  "axis": {
+    "domain": false,
+    "ticks": false,
+    "labelFontSize": 12,
+    "labelPadding": 6,
+    "title": null,
+    "labelColor": "#b3bfe0",
+    "titleColor": "#b3bfe0",
+    "titleFontWeight": "normal",
+    "gridColor": "#26335f"
+  },
+  "legend": {
+    "labelColor": "#b3bfe0",
+    "labelFontSize": 12,
+    "title": null
+  },
+  "header": {
+    "labelColor": "#f3f6ff",
+    "labelFontSize": 12,
+    "title": null
+  },
+  "text": {
+    "color": "#f3f6ff",
+    "fontSize": 12
+  },
+  "rule": {
+    "color": "#7483b5"
+  },
+  "tick": {
+    "color": "#f3f6ff"
+  }
+}

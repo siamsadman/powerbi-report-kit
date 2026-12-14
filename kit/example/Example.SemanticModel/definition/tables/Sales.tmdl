@@ -1,0 +1,83 @@
+/// One row per product per day. Made-up sample data.
+table Sales
+
+	/// Sales value in dollars
+	measure Revenue = SUM(Sales[Amount])
+		formatString: $#,##0
+
+	/// Cost of the goods sold
+	measure Cost = SUM(Sales[Cost Amount])
+		formatString: $#,##0
+
+	/// Revenue minus cost
+	measure Profit = [Revenue] - [Cost]
+		formatString: $#,##0
+
+	/// Profit as a share of revenue
+	measure 'Profit Margin' = DIVIDE([Profit], [Revenue])
+		formatString: 0.0%
+
+	/// Units sold
+	measure 'Units Sold' = SUM(Sales[Quantity])
+		formatString: #,##0
+
+	/// Revenue in the same period one year earlier
+	measure 'Revenue LY' = CALCULATE([Revenue], SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: $#,##0
+
+	/// Growth against last year. Blank when there is no last year
+	measure 'Revenue Growth' = ```
+			VAR _ly = [Revenue LY]
+			RETURN
+				IF(NOT ISBLANK(_ly), DIVIDE([Revenue] - _ly, _ly))
+			```
+		formatString: 0.0%
+
+	/// Target: 10% above last year
+	measure 'Revenue Target' = [Revenue LY] * 1.1
+		formatString: $#,##0
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column Amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column 'Cost Amount'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: Cost Amount
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Days = List.Dates(#date(2024, 1, 1), 731, #duration(1, 0, 0, 0)),
+					Rows = List.Combine(List.Transform(Days, (d) => List.Transform({1..6}, (p) => {d, p, 1 + Number.Mod(Date.DayOfYear(d) * p + Date.Month(d), 7)}))),
+					Base = #table(type table [Date = date, #"Product Key" = Int64.Type, Quantity = Int64.Type], Rows),
+					Amount = Table.AddColumn(Base, "Amount", each [Quantity] * (10 + [Product Key] * 5) * (if Date.Year([Date]) = 2025 then 1.15 else 1), Currency.Type),
+					Cost = Table.AddColumn(Amount, "Cost Amount", each [Amount] * (0.5 + [Product Key] * 0.04), Currency.Type)
+				in
+					Cost

@@ -1,0 +1,5 @@
+# For search tools, not for Git: they skip what's in .gitignore.
+# These lines let the AI still find your data, reports and rules.
+!/Data/
+!/Outputs/
+!/my-rules.md

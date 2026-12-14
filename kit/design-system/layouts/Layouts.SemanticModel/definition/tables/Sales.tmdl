@@ -1,0 +1,175 @@
+/// One row per product per day. Made-up sample data.
+table Sales
+
+	/// Sales value in dollars
+	measure Revenue = SUM(Sales[Amount])
+		formatString: $#,##0
+
+	/// Cost of the goods sold
+	measure Cost = SUM(Sales[Cost Amount])
+		formatString: $#,##0
+
+	/// Revenue minus cost
+	measure Profit = [Revenue] - [Cost]
+		formatString: $#,##0
+
+	/// Profit as a share of revenue
+	measure 'Profit Margin' = DIVIDE([Profit], [Revenue])
+		formatString: 0.0%
+
+	/// Units sold
+	measure 'Units Sold' = SUM(Sales[Quantity])
+		formatString: #,##0
+
+	/// The last day with sales
+	measure 'Last Data Date' = CALCULATE(MAX(Sales[Date]), REMOVEFILTERS())
+		formatString: d mmm yyyy
+		isHidden
+
+	/// True when the whole choice has an earlier year in the data. Stops two years from being compared with one
+	measure 'Has Earlier Year' = ```
+			VAR _first = CALCULATE(MIN(Sales[Date]), REMOVEFILTERS())
+			RETURN
+				EDATE(MIN('Calendar'[Date]), -12) > EOMONTH(_first, -1)
+			```
+		isHidden
+
+	/// Revenue one year earlier, only up to the same day the data reaches this year
+	measure 'Revenue LY' = ```
+			VAR _last = [Last Data Date]
+			RETURN
+				IF([Has Earlier Year], CALCULATE([Revenue], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			```
+		formatString: $#,##0
+
+	/// Growth against last year. Blank when there is no last year
+	measure 'Revenue Growth' = ```
+			VAR _ly = [Revenue LY]
+			RETURN
+				IF(NOT ISBLANK(_ly), DIVIDE([Revenue] - _ly, _ly))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// Target: 10% above last year
+	measure 'Revenue Target' = [Revenue LY] * 1.1
+		formatString: $#,##0
+
+	/// Revenue as a share of the target
+	measure 'Target Reached' = DIVIDE([Revenue], [Revenue Target])
+		formatString: 0.0%
+
+	/// Revenue minus the target
+	measure 'Target Gap' = IF(NOT ISBLANK([Revenue Target]), [Revenue] - [Revenue Target])
+		formatString: +$#,##0;-$#,##0;$0
+
+	/// How many products reached the target
+	measure 'Products on Target' = IF(NOT ISBLANK([Revenue Target]), COUNTROWS(FILTER(VALUES('Product'[Product]), NOT ISBLANK([Target Gap]) && [Target Gap] >= 0)) + 0)
+		formatString: 0
+
+	/// How many products had sales
+	measure 'Products Sold' = COUNTROWS(FILTER(VALUES('Product'[Product]), NOT ISBLANK([Revenue])))
+		formatString: 0
+
+	/// Profit in the same period one year earlier
+	measure 'Profit LY' = ```
+			VAR _last = [Last Data Date]
+			RETURN
+				IF([Has Earlier Year], CALCULATE([Profit], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			```
+		formatString: $#,##0
+
+	/// Profit growth against last year
+	measure 'Profit Growth' = IF(NOT ISBLANK([Profit LY]), DIVIDE([Profit] - [Profit LY], [Profit LY]))
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// Margin against last year, in percentage points
+	measure 'Margin Change' = ```
+			VAR _last = [Last Data Date]
+			VAR _ly = IF([Has Earlier Year], CALCULATE([Profit Margin], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			RETURN
+				IF(NOT ISBLANK(_ly), ([Profit Margin] - _ly) * 100)
+			```
+		formatString: +0.0 "pts";-0.0 "pts";0.0 "pts"
+
+	/// Growth in units against last year
+	measure 'Units Growth' = ```
+			VAR _last = [Last Data Date]
+			VAR _ly = IF([Has Earlier Year], CALCULATE([Units Sold], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			RETURN
+				IF(NOT ISBLANK(_ly), DIVIDE([Units Sold] - _ly, _ly))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// Word and sign, so the colour is never the only clue
+	measure 'Target Status' = IF(NOT ISBLANK([Target Gap]), IF([Target Gap] >= 0, UNICHAR(9650) & " On target", UNICHAR(9660) & " Below"))
+
+	/// For a subtitle: how fresh the data is
+	measure 'Data Until' = "Data until " & FORMAT([Last Data Date], "d mmm yyyy", "en-US")
+
+	/// Heading of the detail page
+	measure 'Product Title' = SELECTEDVALUE('Product'[Product], "All products")
+
+	/// Theme colour for Revenue Growth
+	measure 'Revenue Colour' = IF([Revenue Growth] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Profit Growth
+	measure 'Profit Colour' = IF([Profit Growth] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Margin Change
+	measure 'Margin Colour' = IF([Margin Change] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Units Growth
+	measure 'Units Colour' = IF([Units Growth] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Target Gap
+	measure 'Target Colour' = IF([Target Gap] >= 0, "good", "bad")
+		isHidden
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column Amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column 'Cost Amount'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: Cost Amount
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Days = List.Dates(#date(2024, 1, 1), 731, #duration(1, 0, 0, 0)),
+					Rows = List.Combine(List.Transform(Days, (d) => List.Transform({1..6}, (p) => {d, p, 1 + Number.Mod(Date.DayOfYear(d) * p + Date.Month(d), 7)}))),
+					Base = #table(type table [Date = date, #"Product Key" = Int64.Type, Quantity = Int64.Type], Rows),
+					Amount = Table.AddColumn(Base, "Amount", each [Quantity] * (10 + [Product Key] * 5) * {0.9, 0.85, 0.95, 1, 1.05, 1.15, 1.2, 1.1, 1, 1.05, 1.25, 1.5}{Date.Month([Date]) - 1} * (if Date.Year([Date]) = 2025 then {1.04, 1.19, 1.24, 0.96, 1.13, 1.31}{[Product Key] - 1} else 1), Currency.Type),
+					Cost = Table.AddColumn(Amount, "Cost Amount", each [Amount] * (0.5 + [Product Key] * 0.04), Currency.Type)
+				in
+					Cost

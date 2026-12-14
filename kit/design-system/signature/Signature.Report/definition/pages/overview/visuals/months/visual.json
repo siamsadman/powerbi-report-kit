@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "months",
+  "position": {
+    "x": 624,
+    "y": 488,
+    "z": 9000,
+    "height": 216,
+    "width": 320,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Calendar.Month",
+              "nativeQueryRef": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Month Number"
+                }
+              },
+              "queryRef": "Calendar.Month Number",
+              "nativeQueryRef": "Month Number"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "Sales.Revenue",
+              "nativeQueryRef": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue Target"
+                }
+              },
+              "queryRef": "Sales.Revenue Target",
+              "nativeQueryRef": "Revenue Target"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\": {\"name\": \"dataset\"}, \"encoding\": {\"x\": {\"field\": \"Month\", \"type\": \"ordinal\", \"sort\": {\"field\": \"Month Number\"}, \"scale\": {\"paddingInner\": 0.35}, \"axis\": {\"labelAngle\": 0, \"labelExpr\": \"slice(datum.label,0,1)\"}}}, \"layer\": [{\"mark\": {\"type\": \"bar\", \"cornerRadiusTopLeft\": 5, \"cornerRadiusTopRight\": 5, \"tooltip\": true, \"fill\": {\"expr\": \"{gradient:''linear'',x1:0,y1:1,x2:0,y2:0,stops:[{offset:0,color:toString(pbiColor(1))+''40''},{offset:1,color:toString(pbiColor(1))+''ff''}]}\"}}, \"encoding\": {\"y\": {\"field\": \"Revenue\", \"type\": \"quantitative\", \"axis\": {\"format\": \"$#0,.K\", \"formatType\": \"pbiFormat\", \"tickCount\": 3}}}}, {\"mark\": {\"type\": \"tick\", \"thickness\": 3, \"width\": {\"band\": 1.35}, \"color\": {\"expr\": \"pbiColor(0)\"}}, \"encoding\": {\"y\": {\"field\": \"Revenue Target\", \"type\": \"quantitative\"}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"view\":{\"stroke\":\"transparent\"},\"font\":\"Segoe UI\",\"background\":\"transparent\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontSize\":12,\"labelPadding\":6,\"title\":null,\"labelColor\":\"#b3bfe0\",\"titleColor\":\"#b3bfe0\",\"titleFontWeight\":\"normal\",\"gridColor\":\"#26335f\"},\"legend\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#b3bfe0\"},\"header\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#f3f6ff\"},\"text\":{\"fontSize\":12,\"color\":\"#f3f6ff\"},\"rule\":{\"color\":\"#7483b5\"},\"tick\":{\"color\":\"#f3f6ff\"}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales by month with a mark at the target'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Each month against its target'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

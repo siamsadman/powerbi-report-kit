@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "mix",
+  "position": {
+    "x": 872,
+    "y": 240,
+    "z": 7000,
+    "height": 232,
+    "width": 384,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product"
+                    }
+                  },
+                  "Property": "Product"
+                }
+              },
+              "queryRef": "Product.Product",
+              "nativeQueryRef": "Product"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "Sales.Revenue",
+              "nativeQueryRef": "Revenue"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\": {\"name\": \"dataset\"}, \"transform\": [{\"filter\": \"datum[''Revenue''] > 0\"}, {\"joinaggregate\": [{\"op\": \"sum\", \"field\": \"Revenue\", \"as\": \"t\"}]}, {\"calculate\": \"format(datum[''Revenue'']/datum.t,''.0%'')\", \"as\": \"pct\"}, {\"window\": [{\"op\": \"row_number\", \"as\": \"n\"}], \"sort\": [{\"field\": \"Revenue\", \"order\": \"descending\"}]}], \"encoding\": {\"opacity\": {\"condition\": {\"test\": {\"field\": \"__selected__\", \"equal\": \"off\"}, \"value\": 0.3}, \"value\": 1}}, \"layer\": [{\"mark\": {\"type\": \"arc\", \"innerRadius\": {\"expr\": \"height*0.33\"}, \"outerRadius\": {\"expr\": \"height*0.48\"}, \"cornerRadius\": 5, \"padAngle\": 0.035, \"x\": {\"expr\": \"width*0.29\"}, \"tooltip\": true}, \"encoding\": {\"theta\": {\"field\": \"Revenue\", \"type\": \"quantitative\", \"stack\": true}, \"order\": {\"field\": \"n\"}, \"color\": {\"field\": \"Product\", \"type\": \"nominal\", \"scale\": {\"scheme\": \"pbiColorNominal\"}, \"legend\": null}}}, {\"mark\": {\"type\": \"circle\", \"size\": 90, \"x\": {\"expr\": \"width*0.64\"}}, \"encoding\": {\"y\": {\"field\": \"n\", \"type\": \"ordinal\", \"axis\": null}, \"color\": {\"field\": \"Product\", \"type\": \"nominal\", \"scale\": {\"scheme\": \"pbiColorNominal\"}, \"legend\": null}}}, {\"mark\": {\"type\": \"text\", \"align\": \"left\", \"x\": {\"expr\": \"width*0.64+14\"}, \"fontSize\": 13}, \"encoding\": {\"y\": {\"field\": \"n\", \"type\": \"ordinal\", \"axis\": null}, \"text\": {\"field\": \"Product\"}}}, {\"mark\": {\"type\": \"text\", \"align\": \"right\", \"x\": {\"expr\": \"width-4\"}, \"fontSize\": 14, \"fontWeight\": \"bold\", \"font\": \"Bahnschrift\"}, \"encoding\": {\"y\": {\"field\": \"n\", \"type\": \"ordinal\", \"axis\": null}, \"text\": {\"field\": \"pct\"}}}, {\"transform\": [{\"filter\": \"datum.n==1\"}, {\"calculate\": \"pbiFormat(datum.t,''$#,0,.0K'')\", \"as\": \"tl\"}], \"layer\": [{\"mark\": {\"type\": \"text\", \"x\": {\"expr\": \"width*0.29\"}, \"y\": {\"expr\": \"height/2-5\"}, \"fontSize\": 21, \"font\": \"Bahnschrift\", \"fontWeight\": \"bold\"}, \"encoding\": {\"text\": {\"field\": \"tl\"}, \"opacity\": {\"value\": 1}}}, {\"mark\": {\"type\": \"text\", \"x\": {\"expr\": \"width*0.29\"}, \"y\": {\"expr\": \"height/2+15\"}, \"fontSize\": 12, \"text\": \"in sales\"}, \"encoding\": {\"opacity\": {\"value\": 0.8}}}]}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"view\":{\"stroke\":\"transparent\"},\"font\":\"Segoe UI\",\"background\":\"transparent\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontSize\":12,\"labelPadding\":6,\"title\":null,\"labelColor\":\"#b3bfe0\",\"titleColor\":\"#b3bfe0\",\"titleFontWeight\":\"normal\",\"gridColor\":\"#26335f\"},\"legend\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#b3bfe0\"},\"header\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#f3f6ff\"},\"text\":{\"fontSize\":12,\"color\":\"#f3f6ff\"},\"rule\":{\"color\":\"#7483b5\"},\"tick\":{\"color\":\"#f3f6ff\"}}'"
+                }
+              }
+            },
+            "enableSelection": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Share of sales by product'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What we sell'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "Carbon-Light": {
+    "dark": false,
+    "dataColors": ["#0f62fe", "#9f1853", "#6929c4", "#b28600", "#1192e8", "#8a3800", "#009d9a"],
+    "other": "#8d8d8d", "accent": "#0f62fe", "accentStrong": "#0043ce", "onAccent": "#ffffff", "link": "#0f62fe",
+    "canvas": "#f4f4f4", "surface": "#ffffff", "surfaceAlt": "#f4f4f4", "hover": "#e8e8e8", "tableHeader": "#e0e0e0",
+    "text": "#161616", "textSecondary": "#525252", "textMuted": "#6f6f6f", "disabled": "#8d8d8d",
+    "border": "#e0e0e0", "borderStrong": "#8d8d8d", "grid": "#e0e0e0",
+    "good": "#198038", "neutral": "#8e6a00", "bad": "#da1e28",
+    "low": "#d0e2ff", "middle": "#4589ff", "high": "#002d9c",
+    "radius": 0, "controlRadius": 0, "showBorder": true, "showShadow": false
+  },
+  "Carbon-Dark": {
+    "dark": true,
+    "dataColors": ["#4589ff", "#d02670", "#be95ff", "#8e6a00", "#33b1ff", "#ba4e00", "#08bdba"],
+    "other": "#8d8d8d", "accent": "#0f62fe", "accentStrong": "#0043ce", "onAccent": "#ffffff", "link": "#78a9ff",
+    "canvas": "#161616", "surface": "#262626", "surfaceAlt": "#393939", "hover": "#333333", "tableHeader": "#393939",
+    "text": "#f4f4f4", "textSecondary": "#c6c6c6", "textMuted": "#a8a8a8", "disabled": "#8d8d8d",
+    "border": "#393939", "borderStrong": "#8d8d8d", "grid": "#393939",
+    "good": "#42be65", "neutral": "#f1c21b", "bad": "#ff8389",
+    "low": "#002d9c", "middle": "#4589ff", "high": "#d0e2ff",
+    "radius": 0, "controlRadius": 0, "showBorder": true, "showShadow": false
+  },
+  "Soft-Light": {
+    "dark": false,
+    "dataColors": ["#0f6cbd", "#91005a", "#a083c9", "#89640a", "#008aa9", "#9a3d0c"],
+    "other": "#8f8f8f", "accent": "#0f6cbd", "accentStrong": "#0c3b5e", "onAccent": "#ffffff", "link": "#0f6cbd",
+    "canvas": "#f5f5f5", "surface": "#ffffff", "surfaceAlt": "#f5f5f5", "hover": "#ebebeb", "tableHeader": "#ffffff",
+    "text": "#242424", "textSecondary": "#616161", "textMuted": "#707070", "disabled": "#999999",
+    "border": "#e6e6e6", "borderStrong": "#8f8f8f", "grid": "#ebebeb",
+    "good": "#107c10", "neutral": "#8a5a00", "bad": "#c50f1f",
+    "low": "#cfe4fa", "middle": "#479ef5", "high": "#0c3b5e",
+    "radius": 8, "controlRadius": 4, "showBorder": true, "showShadow": true
+  },
+  "Soft-Dark": {
+    "dark": true,
+    "dataColors": ["#2899f5", "#e3008c", "#9470bd", "#b27c00", "#00a5af", "#ca5010"],
+    "other": "#8f8f8f", "accent": "#0f6cbd", "accentStrong": "#0c3b5e", "onAccent": "#ffffff", "link": "#62abf5",
+    "canvas": "#1f1f1f", "surface": "#292929", "surfaceAlt": "#333333", "hover": "#383838", "tableHeader": "#292929",
+    "text": "#ffffff", "textSecondary": "#d6d6d6", "textMuted": "#adadad", "disabled": "#8f8f8f",
+    "border": "#424242", "borderStrong": "#999999", "grid": "#424242",
+    "good": "#54b054", "neutral": "#f2c661", "bad": "#f4838d",
+    "low": "#0c3b5e", "middle": "#2899f5", "high": "#cfe4fa",
+    "radius": 8, "controlRadius": 4, "showBorder": true, "showShadow": false
+  },
+  "Midnight": {
+    "dark": true, "dataColors": ["#ff8a3d", "#22b8e6", "#9b7bff", "#d99a00", "#ec5fa8", "#4f86ff"], "other": "#7d8ab5", "accent": "#3f5fd9", "accentStrong": "#2c46ab", "onAccent": "#ffffff",
+    "link": "#8fb4ff", "canvas": "#0b1229", "surface": "#141d3d", "surfaceAlt": "#1c274d", "hover": "#202c56", "tableHeader": "#1c274d",
+    "text": "#f3f6ff", "textSecondary": "#b3bfe0", "textMuted": "#8f9cc6", "disabled": "#6b78a3", "border": "#26335f", "borderStrong": "#7483b5",
+    "grid": "#26335f", "good": "#3ddc97", "neutral": "#ffc857", "bad": "#ff7a8c", "low": "#1f2f63", "middle": "#2f86d6",
+    "high": "#8be6ff", "radius": 14, "controlRadius": 8, "showBorder": true, "showShadow": false, "sidebar": "#101a3a",
+    "glowA": "#2746c9", "glowB": "#b3450f"
+  },
+  "Aurora": {
+    "dark": true, "dataColors": ["#f062c8", "#38bdf8", "#8f6bff", "#e09a1f", "#5b8cff", "#fb8f67"], "other": "#8f83bd", "accent": "#7a3fe0", "accentStrong": "#5a2bb0", "onAccent": "#ffffff",
+    "link": "#c4b1ff", "canvas": "#160f38", "surface": "#22194f", "surfaceAlt": "#2d2266", "hover": "#33287a", "tableHeader": "#2d2266",
+    "text": "#f7f4ff", "textSecondary": "#c6bcea", "textMuted": "#a295d1", "disabled": "#7d70ac", "border": "#392d7b", "borderStrong": "#8a7cc4",
+    "grid": "#392d7b", "good": "#4ade9d", "neutral": "#ffd166", "bad": "#ff8095", "low": "#35286f", "middle": "#9a5be8",
+    "high": "#ffb3ec", "radius": 16, "controlRadius": 8, "showBorder": true, "showShadow": false, "sidebar": "#1d1547",
+    "glowA": "#7a2fe0", "glowB": "#1f7fd6"
+  },
+  "Harbour": {
+    "dark": false, "dataColors": ["#0b6bcb", "#df6a00", "#0d8f9c", "#7c5cd6", "#c2387e", "#8a6d00"], "other": "#8390a3", "accent": "#0b6bcb", "accentStrong": "#084e96", "onAccent": "#ffffff",
+    "link": "#0b6bcb", "canvas": "#e9eff8", "surface": "#ffffff", "surfaceAlt": "#f1f5fb", "hover": "#e6edf7", "tableHeader": "#f1f5fb",
+    "text": "#0f2540", "textSecondary": "#4d607a", "textMuted": "#647590", "disabled": "#93a0b3", "border": "#d9e2ef", "borderStrong": "#8494ab",
+    "grid": "#e1e8f2", "good": "#16803c", "neutral": "#8a6100", "bad": "#cf2337", "low": "#d5e6fa", "middle": "#4a96e0",
+    "high": "#083f7d", "radius": 14, "controlRadius": 8, "showBorder": true, "showShadow": true, "sidebar": "#0d2b4e",
+    "glowA": "#9cc4f5", "glowB": "#b8ece8"
+  }
+}

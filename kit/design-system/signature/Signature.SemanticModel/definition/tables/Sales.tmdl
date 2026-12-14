@@ -1,0 +1,347 @@
+/// One row per product per day. Made-up sample data.
+table Sales
+
+	/// Sales value in dollars
+	measure Revenue = SUM(Sales[Amount])
+		formatString: $#,##0
+
+	/// Cost of the goods sold
+	measure Cost = SUM(Sales[Cost Amount])
+		formatString: $#,##0
+
+	/// Revenue minus cost
+	measure Profit = [Revenue] - [Cost]
+		formatString: $#,##0
+
+	/// Profit as a share of revenue
+	measure 'Profit Margin' = DIVIDE([Profit], [Revenue])
+		formatString: 0.0%
+
+	/// Units sold
+	measure 'Units Sold' = SUM(Sales[Quantity])
+		formatString: #,##0
+
+	/// The last day with sales
+	measure 'Last Data Date' = CALCULATE(MAX(Sales[Date]), REMOVEFILTERS())
+		formatString: d mmm yyyy
+		isHidden
+
+	/// True when the whole choice has an earlier year in the data. Stops two years from being compared with one
+	measure 'Has Earlier Year' = ```
+			VAR _first = CALCULATE(MIN(Sales[Date]), REMOVEFILTERS())
+			RETURN
+				EDATE(MIN('Calendar'[Date]), -12) > EOMONTH(_first, -1)
+			```
+		isHidden
+
+	/// Revenue one year earlier, only up to the same day the data reaches this year
+	measure 'Revenue LY' = ```
+			VAR _last = [Last Data Date]
+			RETURN
+				IF([Has Earlier Year], CALCULATE([Revenue], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			```
+		formatString: $#,##0
+
+	/// Growth against last year. Blank when there is no last year
+	measure 'Revenue Growth' = ```
+			VAR _ly = [Revenue LY]
+			RETURN
+				IF(NOT ISBLANK(_ly), DIVIDE([Revenue] - _ly, _ly))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// Target: 10% above last year
+	measure 'Revenue Target' = [Revenue LY] * 1.1
+		formatString: $#,##0
+
+	/// Revenue as a share of the target
+	measure 'Target Reached' = DIVIDE([Revenue], [Revenue Target])
+		formatString: 0.0%
+
+	/// Revenue minus the target
+	measure 'Target Gap' = IF(NOT ISBLANK([Revenue Target]), [Revenue] - [Revenue Target])
+		formatString: +$#,##0;-$#,##0;$0
+
+	/// How many products reached the target
+	measure 'Products on Target' = IF(NOT ISBLANK([Revenue Target]), COUNTROWS(FILTER(VALUES('Product'[Product]), NOT ISBLANK([Target Gap]) && [Target Gap] >= 0)) + 0)
+		formatString: 0
+
+	/// How many products had sales
+	measure 'Products Sold' = COUNTROWS(FILTER(VALUES('Product'[Product]), NOT ISBLANK([Revenue])))
+		formatString: 0
+
+	/// Profit in the same period one year earlier
+	measure 'Profit LY' = ```
+			VAR _last = [Last Data Date]
+			RETURN
+				IF([Has Earlier Year], CALCULATE([Profit], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			```
+		formatString: $#,##0
+
+	/// Profit growth against last year
+	measure 'Profit Growth' = IF(NOT ISBLANK([Profit LY]), DIVIDE([Profit] - [Profit LY], [Profit LY]))
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// Margin against last year, in percentage points
+	measure 'Margin Change' = ```
+			VAR _last = [Last Data Date]
+			VAR _ly = IF([Has Earlier Year], CALCULATE([Profit Margin], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			RETURN
+				IF(NOT ISBLANK(_ly), ([Profit Margin] - _ly) * 100)
+			```
+		formatString: +0.0 "pts";-0.0 "pts";0.0 "pts"
+
+	/// Growth in units against last year
+	measure 'Units Growth' = ```
+			VAR _last = [Last Data Date]
+			VAR _ly = IF([Has Earlier Year], CALCULATE([Units Sold], SAMEPERIODLASTYEAR(FILTER(VALUES('Calendar'[Date]), 'Calendar'[Date] <= _last))))
+			RETURN
+				IF(NOT ISBLANK(_ly), DIVIDE([Units Sold] - _ly, _ly))
+			```
+		formatString: +0.0%;-0.0%;0.0%
+
+	/// Word and sign, so the colour is never the only clue
+	measure 'Target Status' = IF(NOT ISBLANK([Target Gap]), IF([Target Gap] >= 0, UNICHAR(9650) & " On target", UNICHAR(9660) & " Below"))
+
+	/// For a subtitle: how fresh the data is
+	measure 'Data Until' = "Data until " & FORMAT([Last Data Date], "d mmm yyyy", "en-US")
+
+	/// Heading of the detail page
+	measure 'Product Title' = SELECTEDVALUE('Product'[Product], "All products")
+
+	/// Theme colour for Revenue Growth
+	measure 'Revenue Colour' = IF([Revenue Growth] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Profit Growth
+	measure 'Profit Colour' = IF([Profit Growth] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Margin Change
+	measure 'Margin Colour' = IF([Margin Change] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Units Growth
+	measure 'Units Colour' = IF([Units Growth] >= 0, "good", "bad")
+		isHidden
+
+	/// Theme colour for Target Gap
+	measure 'Target Colour' = IF([Target Gap] >= 0, "good", "bad")
+		isHidden
+
+	/// Styles shared by all the Look measures. Colours come from the theme
+	measure 'Look Css' = ```
+			"html,body{overflow:hidden;margin:0}" &
+			"#htmlContent{font-family:'Segoe UI',sans-serif;color:var(--pbi-theme-fg);font-size:12px;line-height:1.3}" &
+			"#htmlContent *{box-sizing:border-box}" &
+			".n{font-family:Bahnschrift,'Segoe UI',sans-serif;font-weight:600;letter-spacing:-.3px}" &
+			".s{color:var(--pbi-theme-fg-neutral-secondary)}" &
+			".h{font-size:16px;font-weight:600;margin-bottom:8px}" &
+			".t1{font-family:Bahnschrift,'Segoe UI';font-size:25px;font-weight:600;line-height:1.15}" &
+			".t2{font-size:14px;margin-top:5px;color:var(--pbi-theme-fg-neutral-secondary)}" &
+			".k{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px;height:132px}" &
+			".c{position:relative;overflow:hidden;border-radius:14px;padding:14px 16px;background:var(--pbi-theme-bg);border:1px solid var(--pbi-theme-bg-light)}" &
+			".c.hero{border:0;color:#fff;background:linear-gradient(115deg,color-mix(in srgb,var(--pbi-theme-color-1) 62%,#5a0a2a),color-mix(in srgb,var(--pbi-theme-color-3) 62%,#1b1060))}" &
+			".c .l{font-size:13px;opacity:.9}" &
+			".c .v{font-size:31px;line-height:1.15;margin:4px 0 7px}" &
+			".p{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:600}" &
+			".up{color:var(--pbi-theme-good);background:color-mix(in srgb,var(--pbi-theme-good) 16%,transparent)}" &
+			".dn{color:var(--pbi-theme-bad);background:color-mix(in srgb,var(--pbi-theme-bad) 16%,transparent)}" &
+			".na{font-weight:400;color:var(--pbi-theme-fg-neutral-secondary);background:var(--pbi-theme-bg-neutral)}.rows .na{font-size:0}.rows .na:after{content:'n/a';font-size:12px}" &
+			".hero .p{color:#fff;background:rgba(255,255,255,.22)}" &
+			".c svg.sp{position:absolute;right:0;bottom:0}" &
+			".c svg.rg{position:absolute;right:14px;top:30px}" &
+			".rows .r{display:grid;grid-template-columns:22px 58px 1fr 52px 62px;gap:8px;align-items:center;height:25px;font-size:13px}" &
+			".b{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--pbi-theme-bg-neutral)}" &
+			".tr{height:9px;border-radius:9px;background:var(--pbi-theme-bg-neutral)}" &
+			".fl{height:9px;border-radius:9px;background:linear-gradient(90deg,var(--pbi-theme-color-3),var(--pbi-theme-color-1))}" &
+			".rows .p{text-align:center;padding:2px 0}.rt{text-align:right}" &
+			".st{display:grid;grid-template-columns:30px 1fr;gap:10px;margin-bottom:11px;font-size:13px;line-height:1.35}" &
+			".i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700}" &
+			".i1{color:var(--pbi-theme-good);background:color-mix(in srgb,var(--pbi-theme-good) 18%,transparent)}" &
+			".i2{color:var(--pbi-theme-bad);background:color-mix(in srgb,var(--pbi-theme-bad) 18%,transparent)}" &
+			".i3{color:var(--pbi-theme-color-2);background:color-mix(in srgb,var(--pbi-theme-color-2) 18%,transparent)}" &
+			".tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}" &
+			".tiles .c{height:182px}.tiles .v{font-size:27px;margin:3px 0 6px}" &
+			".tiles .c svg.sp{left:0;right:0;width:100%;bottom:32px}" &
+			".ft{position:absolute;left:16px;right:16px;bottom:10px;font-size:12px}" &
+			".side{color:#fff;border-radius:14px;padding:14px;background:rgba(255,255,255,.09);height:148px}" &
+			".side .s{color:rgba(255,255,255,.82)}" &
+			".side .n{font-size:26px;margin:2px 0 6px}" &
+			".side .tr{background:rgba(255,255,255,.2);margin-bottom:9px}"
+			```
+		displayFolder: Look
+
+	/// Heading that says what happened
+	measure 'Look Headline' = ```
+			VAR _g = [Revenue Growth]
+			VAR _best = CONCATENATEX(TOPN(1, VALUES('Product'[Product]), [Revenue Growth]), 'Product'[Product], ", ")
+			RETURN
+				"<div class='t1'>"
+					& IF(ISBLANK(_g), "Sales reached " & FORMAT([Revenue], "$#,0", "en-US"), "Sales are " & IF(_g >= 0, "up ", "down ") & FORMAT(ABS(_g), "0.0%", "en-US") & " on last year")
+					& "</div><div class='t2'>"
+					& IF(
+						ISBLANK([Revenue Target]),
+						"There is no earlier year to compare with",
+						FORMAT(ABS([Target Reached] - 1), "0.0%", "en-US") & IF([Target Reached] >= 1, " ahead of", " behind") & " target" & IF(COUNTROWS(VALUES('Product'[Product])) > 1, ". " & _best & " grew fastest")
+					) & "</div>"
+			```
+		displayFolder: Look
+
+	/// Heading of the Products page
+	measure 'Look Headline 2' = ```
+			VAR _on = [Products on Target] + 0
+			VAR _all = [Products Sold] + 0
+			RETURN
+				"<div class='t1'>" & IF(ISBLANK([Revenue Target]), _all & " products on sale", _on & " of " & _all & " products are on target")
+					& "</div><div class='t2'>Click a product to filter the whole page</div>"
+			```
+		displayFolder: Look
+
+	/// Four cards: gradient card with a line, bars, and two rings
+	measure 'Look KPIs' = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('Calendar'[Month Start]), "@v", [Revenue]), NOT ISBLANK([@v]))
+			VAR _x0 = MINX(_t, 'Calendar'[Month Start])
+			VAR _x1 = MAXX(_t, 'Calendar'[Month Start])
+			VAR _y0 = MIN(0, MINX(_t, [@v]))
+			VAR _y1 = MAXX(_t, [@v])
+			VAR _line =
+				CONCATENATEX(
+					_t,
+					FORMAT(250 * DIVIDE(INT('Calendar'[Month Start] - _x0), INT(_x1 - _x0), 0), "0.0", "en-US") & ","
+						& FORMAT(72 - 4 - (72 - 12) * DIVIDE([@v] - _y0, _y1 - _y0, 0.5), "0.0", "en-US"),
+					" ",
+					'Calendar'[Month Start], ASC
+				)
+			VAR _p = FILTER(ADDCOLUMNS(VALUES('Calendar'[Month Start]), "@v", [Profit]), NOT ISBLANK([@v]))
+			VAR _pm = MAXX(_p, [@v])
+			VAR _pn = COUNTROWS(_p)
+			VAR _bars =
+				CONCATENATEX(
+					_p,
+					VAR _now = 'Calendar'[Month Start]
+					VAR _i = COUNTROWS(FILTER(_p, 'Calendar'[Month Start] < _now)) + 0
+					VAR _h = 46 * DIVIDE([@v], _pm)
+					RETURN
+						"<rect x='" & FORMAT(_i * DIVIDE(94, _pn), "0.0", "en-US") & "' y='" & FORMAT(48 - _h, "0.0", "en-US") & "' width='" & FORMAT(DIVIDE(94, _pn) * 0.62, "0.0", "en-US") & "' height='" & FORMAT(_h, "0.0", "en-US") & "' rx='1.6' style='fill:var(--pbi-theme-color-2);opacity:" & IF([@v] = _pm, "1", ".5") & "'/>",
+					""
+				)
+			RETURN
+				"<div class='k'><div class='c hero'><svg class='sp' width='250' height='72' viewBox='0 0 250 72'><polygon points='0,72 " & _line & " 250,72' fill='rgba(255,255,255,.2)'/><polyline points='" & _line & "' fill='none' stroke='white' stroke-width='2.5'/></svg>"
+					& "<div class='l'>Revenue</div><div class='n v'>" & FORMAT([Revenue], "$#,0,.0K", "en-US") & "</div>" & IF(ISBLANK([Revenue Growth]), "<span class='p na'>no last year</span>", "<span class='p " & IF([Revenue Growth] >= 0, "up", "dn") & "'>" & IF([Revenue Growth] >= 0, "&#9650; ", "&#9660; ") & FORMAT([Revenue Growth], "+0.0%;-0.0%;0.0%", "en-US") & "</span>") & "</div>"
+					& "<div class='c'><div class='l'>Profit</div><div class='n v'>" & FORMAT([Profit], "$#,0,.0K", "en-US") & "</div>" & IF(ISBLANK([Profit Growth]), "<span class='p na'>no last year</span>", "<span class='p " & IF([Profit Growth] >= 0, "up", "dn") & "'>" & IF([Profit Growth] >= 0, "&#9650; ", "&#9660; ") & FORMAT([Profit Growth], "+0.0%;-0.0%;0.0%", "en-US") & "</span>")
+					& "<svg style='position:absolute;right:12px;bottom:14px' width='94' height='48' viewBox='0 0 94 48'>" & _bars & "</svg></div>"
+					& "<div class='c'><div class='l'>Profit margin</div><div class='n v'>" & FORMAT([Profit Margin], "0.0%", "en-US") & "</div>" & IF(ISBLANK([Margin Change]), "<span class='p na'>no last year</span>", "<span class='p " & IF([Margin Change] >= 0, "up", "dn") & "'>" & IF([Margin Change] >= 0, "&#9650; ", "&#9660; ") & FORMAT([Margin Change], "+0.0;-0.0;0.0", "en-US") & " pts</span>") & "<svg class='rg' width='76' height='76' viewBox='0 0 76 76'><circle cx='38' cy='38' r='31' fill='none' stroke-width='9' style='stroke:var(--pbi-theme-bg-neutral)'/><circle cx='38' cy='38' r='31' fill='none' stroke-width='9' stroke-linecap='" & IF(ISBLANK([Profit Margin]), "butt", "round") & "' stroke-dasharray='" & FORMAT(194.8 * MIN(1, MAX(0, [Profit Margin])), "0.0", "en-US") & " 194.8' transform='rotate(-90 38 38)' style='stroke:var(--pbi-theme-color-3);filter:drop-shadow(0 0 5px var(--pbi-theme-color-3))'/></svg>" & "</div>"
+					& "<div class='c'><div class='l'>Target reached</div><div class='n v'>" & IF(ISBLANK([Revenue Target]), "None", FORMAT([Target Reached], "0.0%", "en-US")) & "</div>" & IF(ISBLANK([Target Gap]), "<span class='p na'>no target</span>", "<span class='p " & IF([Target Gap] >= 0, "up", "dn") & "'>" & FORMAT([Target Gap], "+$#,0,.0K;-$#,0,.0K", "en-US") & "</span>") & "<svg class='rg' width='76' height='76' viewBox='0 0 76 76'><circle cx='38' cy='38' r='31' fill='none' stroke-width='9' style='stroke:var(--pbi-theme-bg-neutral)'/><circle cx='38' cy='38' r='31' fill='none' stroke-width='9' stroke-linecap='" & IF(ISBLANK([Target Reached]), "butt", "round") & "' stroke-dasharray='" & FORMAT(194.8 * MIN(1, MAX(0, [Target Reached])), "0.0", "en-US") & " 194.8' transform='rotate(-90 38 38)' style='stroke:var(--pbi-theme-color-1);filter:drop-shadow(0 0 5px var(--pbi-theme-color-1))'/></svg>" & "</div></div>"
+			```
+		displayFolder: Look
+
+	/// One ranked row per product. Needs Product in Context
+	measure 'Look Rank' = ```
+			VAR _max = MAXX(ALLSELECTED('Product'[Product]), [Revenue])
+			VAR _r = RANKX(ALLSELECTED('Product'[Product]), [Revenue])
+			RETURN
+				IF(
+					NOT ISBLANK([Revenue]),
+					"<div class='r'><div class='b'>" & _r & "</div><div>" & SELECTEDVALUE('Product'[Product]) & "</div><div class='tr'><div class='fl' style='width:" & FORMAT(100 * DIVIDE([Revenue], _max), "0", "en-US") & "%'></div></div><div class='rt n'>" & FORMAT([Revenue], "$#,0,.0K", "en-US") & "</div>" & IF(ISBLANK([Revenue Growth]), "<span class='p na'>no last year</span>", "<span class='p " & IF([Revenue Growth] >= 0, "up", "dn") & "'>" & IF([Revenue Growth] >= 0, "&#9650; ", "&#9660; ") & FORMAT([Revenue Growth], "+0.0%;-0.0%;0.0%", "en-US") & "</span>") & "</div>"
+				)
+			```
+		displayFolder: Look
+
+	/// Findings in words
+	measure 'Look Story' = ```
+			VAR _p = ADDCOLUMNS(VALUES('Product'[Product]), "@g", [Revenue] - [Revenue LY], "@t", [Target Gap])
+			VAR _win = TOPN(1, _p, [@g])
+			VAR _low = TOPN(1, _p, [@t], ASC)
+			VAR _mon = TOPN(1, ADDCOLUMNS(VALUES('Calendar'[Month]), "@v", [Revenue]), [@v])
+			VAR _lowGap = MAXX(_low, [@t])
+			VAR _head = "<div class='h'>What to know</div>"
+			VAR _best = "<div class='st'><div class='i i3'>&#9733;</div><div><b>" & CONCATENATEX(_mon, 'Calendar'[Month], ", ") & "</b> was the best month, with " & FORMAT(DIVIDE(MAXX(_mon, [@v]), [Revenue]), "0%", "en-US") & " of all sales.</div></div>"
+			RETURN
+				IF(
+					ISBLANK([Revenue LY]),
+					_head & _best,
+					_head
+						& "<div class='st'><div class='i i1'>&#9650;</div><div><b>" & CONCATENATEX(_win, 'Product'[Product], ", ") & "</b> added the most: " & FORMAT(MAXX(_win, [@g]), "+$#,0;-$#,0", "en-US") & " on last year.</div></div>"
+						& "<div class='st'><div class='i i2'>&#9660;</div><div><b>" & CONCATENATEX(_low, 'Product'[Product], ", ") & "</b> " & IF(_lowGap < 0, "is furthest behind target, by " & FORMAT(-_lowGap, "$#,0", "en-US"), "is closest to its target") & ".</div></div>"
+						& _best
+				)
+			```
+		displayFolder: Look
+
+	/// Small box at the foot of the sidebar
+	measure 'Look Side' = ```
+			"<div class='side'><div class='s'>Towards target</div><div class='n'>" & IF(ISBLANK([Revenue Target]), "None", FORMAT([Target Reached], "0.0%", "en-US")) & "</div><div class='tr'><div class='fl' style='width:" & FORMAT(100 * MIN(1, [Target Reached] + 0), "0", "en-US") & "%'></div></div><div class='s'>" & FORMAT([Revenue], "$#,0,.0K", "en-US") & IF(NOT ISBLANK([Revenue Target]), " of " & FORMAT([Revenue Target], "$#,0,.0K", "en-US")) & "<br>" & [Data Until] & "</div></div>"
+			```
+		displayFolder: Look
+
+	/// One tile per product. Needs Product in Context
+	measure 'Look Tile' = ```
+			VAR _t = FILTER(ADDCOLUMNS(VALUES('Calendar'[Month Start]), "@v", [Revenue]), NOT ISBLANK([@v]))
+			VAR _x0 = MINX(_t, 'Calendar'[Month Start])
+			VAR _x1 = MAXX(_t, 'Calendar'[Month Start])
+			VAR _y0 = MIN(0, MINX(_t, [@v]))
+			VAR _y1 = MAXX(_t, [@v])
+			VAR _line =
+				CONCATENATEX(
+					_t,
+					FORMAT(200 * DIVIDE(INT('Calendar'[Month Start] - _x0), INT(_x1 - _x0), 0), "0.0", "en-US") & ","
+						& FORMAT(62 - 4 - (62 - 12) * DIVIDE([@v] - _y0, _y1 - _y0, 0.5), "0.0", "en-US"),
+					" ",
+					'Calendar'[Month Start], ASC
+				)
+			VAR _bad = [Target Gap] < 0
+			RETURN
+				IF(
+					NOT ISBLANK([Revenue]),
+					"<div class='c'><div class='l'>" & SELECTEDVALUE('Product'[Product]) & "</div><div class='n v'>" & FORMAT([Revenue], "$#,0,.0K", "en-US") & "</div>" & IF(ISBLANK([Revenue Growth]), "<span class='p na'>no last year</span>", "<span class='p " & IF([Revenue Growth] >= 0, "up", "dn") & "'>" & IF([Revenue Growth] >= 0, "&#9650; ", "&#9660; ") & FORMAT([Revenue Growth], "+0.0%;-0.0%;0.0%", "en-US") & "</span>")
+						& "<svg class='sp' height='62' viewBox='0 0 200 62' preserveAspectRatio='none'><polygon points='0,62 " & _line & " 200,62' style='fill:var(--pbi-theme-color-" & IF(_bad, "2", "1") & ");opacity:.2'/><polyline points='" & _line & "' fill='none' stroke-width='2.5' vector-effect='non-scaling-stroke' style='stroke:var(--pbi-theme-color-" & IF(_bad, "2", "1") & ")'/></svg>"
+						& "<div class='ft s'>" & IF(ISBLANK([Target Gap]), "No target", [Target Status] & ", " & FORMAT([Target Reached], "0%", "en-US") & " reached") & "</div></div>"
+				)
+			```
+		displayFolder: Look
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	column Quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column Amount
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: Amount
+
+	column 'Cost Amount'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: Cost Amount
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+					Days = List.Dates(#date(2024, 1, 1), 731, #duration(1, 0, 0, 0)),
+					Rows = List.Combine(List.Transform(Days, (d) => List.Transform({1..6}, (p) => {d, p, 1 + Number.Mod(Date.DayOfYear(d) * p + Date.Month(d), 7)}))),
+					Base = #table(type table [Date = date, #"Product Key" = Int64.Type, Quantity = Int64.Type], Rows),
+					Amount = Table.AddColumn(Base, "Amount", each [Quantity] * (10 + [Product Key] * 5) * {0.9, 0.85, 0.95, 1, 1.05, 1.15, 1.2, 1.1, 1, 1.05, 1.25, 1.5}{Date.Month([Date]) - 1} * (if Date.Year([Date]) = 2025 then {1.04, 1.19, 1.24, 0.96, 1.13, 1.31}{[Product Key] - 1} else 1), Currency.Type),
+					Cost = Table.AddColumn(Amount, "Cost Amount", each [Amount] * (0.5 + [Product Key] * 0.04), Currency.Type)
+				in
+					Cost

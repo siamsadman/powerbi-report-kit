@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Orchard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1c04d396-5ead-5c07-822e-f9dc13f3c1c2"
+  }
+}

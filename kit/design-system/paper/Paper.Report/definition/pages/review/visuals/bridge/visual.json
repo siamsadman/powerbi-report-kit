@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "bridge",
+  "position": {
+    "x": 304,
+    "y": 116,
+    "z": 4000,
+    "height": 284,
+    "width": 572,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product"
+                    }
+                  },
+                  "Property": "Product"
+                }
+              },
+              "queryRef": "Product.Product",
+              "nativeQueryRef": "Product"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "Sales.Revenue",
+              "nativeQueryRef": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue LY"
+                }
+              },
+              "queryRef": "Sales.Revenue LY",
+              "nativeQueryRef": "Revenue LY"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\": {\"name\": \"dataset\"}, \"layer\": [{\"transform\": [{\"filter\": \"isValid(datum[''Revenue LY''])\"}, {\"calculate\": \"datum[''Revenue'']-datum[''Revenue LY'']\", \"as\": \"d\"}, {\"window\": [{\"op\": \"sum\", \"field\": \"d\", \"as\": \"e\"}, {\"op\": \"row_number\", \"as\": \"n\"}], \"sort\": [{\"field\": \"d\", \"order\": \"descending\"}]}, {\"calculate\": \"datum.e-datum.d\", \"as\": \"b\"}, {\"calculate\": \"datum.n+1\", \"as\": \"n2\"}, {\"calculate\": \"max(datum.e,datum.b)\", \"as\": \"top\"}, {\"calculate\": \"pbiFormat(datum.d,''+$#,0;-$#,0'')\", \"as\": \"t\"}], \"encoding\": {\"x\": {\"field\": \"n\", \"type\": \"ordinal\", \"axis\": null, \"scale\": {\"paddingInner\": 0.28, \"paddingOuter\": 0.1}}}, \"layer\": [{\"mark\": {\"type\": \"rule\", \"strokeWidth\": 1}, \"encoding\": {\"y\": {\"field\": \"e\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"nice\": false}}, \"x2\": {\"field\": \"n2\"}}}, {\"mark\": {\"type\": \"bar\", \"tooltip\": true}, \"encoding\": {\"y\": {\"field\": \"b\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"nice\": false}}, \"y2\": {\"field\": \"e\"}, \"color\": {\"condition\": {\"test\": \"datum.d<0\", \"value\": {\"expr\": \"pbiColor(''bad'')\"}}, \"value\": {\"expr\": \"pbiColor(''good'')\"}}}}, {\"mark\": {\"type\": \"text\", \"dy\": -9, \"fontWeight\": \"bold\", \"fontSize\": 13}, \"encoding\": {\"y\": {\"field\": \"top\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"nice\": false}}, \"text\": {\"field\": \"t\"}}}, {\"mark\": {\"type\": \"text\", \"y\": {\"expr\": \"height+16\"}, \"font\": \"Georgia\", \"fontSize\": 15}, \"encoding\": {\"text\": {\"field\": \"Product\"}}}, {\"transform\": [{\"aggregate\": [{\"op\": \"sum\", \"field\": \"d\", \"as\": \"e\"}, {\"op\": \"max\", \"field\": \"n\", \"as\": \"m\"}]}, {\"calculate\": \"datum.m+1\", \"as\": \"n\"}, {\"calculate\": \"0\", \"as\": \"b\"}, {\"calculate\": \"max(datum.e,0)\", \"as\": \"top\"}, {\"calculate\": \"pbiFormat(datum.e,''+$#,0;-$#,0'')\", \"as\": \"t\"}], \"layer\": [{\"mark\": {\"type\": \"bar\", \"color\": {\"expr\": \"pbiColor(0)\"}}, \"encoding\": {\"y\": {\"field\": \"b\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"nice\": false}}, \"y2\": {\"field\": \"e\"}}}, {\"mark\": {\"type\": \"text\", \"dy\": -9, \"fontWeight\": \"bold\", \"fontSize\": 13}, \"encoding\": {\"y\": {\"field\": \"top\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"nice\": false}}, \"text\": {\"field\": \"t\"}}}, {\"mark\": {\"type\": \"text\", \"y\": {\"expr\": \"height+16\"}, \"text\": \"All\", \"font\": \"Georgia\", \"fontSize\": 15, \"fontWeight\": \"bold\"}}]}]}, {\"transform\": [{\"aggregate\": [{\"op\": \"sum\", \"field\": \"Revenue LY\", \"as\": \"t\"}]}, {\"filter\": \"!datum.t\"}], \"mark\": {\"type\": \"text\", \"x\": {\"expr\": \"width/2\"}, \"y\": {\"expr\": \"height/2\"}, \"text\": \"No earlier year to compare with\", \"font\": \"Georgia\", \"fontSize\": 15}}], \"padding\": {\"left\": 5, \"right\": 5, \"top\": 26, \"bottom\": 28}}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"view\":{\"stroke\":\"transparent\"},\"font\":\"Segoe UI\",\"background\":\"transparent\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontSize\":12,\"labelPadding\":6,\"title\":null,\"labelColor\":\"#56615b\",\"titleColor\":\"#56615b\",\"titleFontWeight\":\"normal\",\"gridColor\":\"#e0d8c7\"},\"legend\":{\"labelColor\":\"#56615b\",\"labelFontSize\":12,\"title\":null},\"header\":{\"labelColor\":\"#1f2b27\",\"labelFontSize\":12,\"title\":null},\"text\":{\"color\":\"#1f2b27\",\"fontSize\":12},\"rule\":{\"color\":\"#8b8a7c\"},\"tick\":{\"color\":\"#1f2b27\"}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'How much each product added to or took from last year''s sales, ending with the total'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'What each product added or lost'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

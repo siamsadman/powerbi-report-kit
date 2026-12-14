@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "trend",
+  "position": {
+    "x": 200,
+    "y": 240,
+    "z": 6000,
+    "height": 232,
+    "width": 656,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Month Start"
+                }
+              },
+              "queryRef": "Calendar.Month Start",
+              "nativeQueryRef": "Month Start"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "Sales.Revenue",
+              "nativeQueryRef": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue LY"
+                }
+              },
+              "queryRef": "Sales.Revenue LY",
+              "nativeQueryRef": "Revenue LY"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\": {\"name\": \"dataset\"}, \"transform\": [{\"window\": [{\"op\": \"rank\", \"as\": \"r\"}], \"sort\": [{\"field\": \"Revenue\", \"order\": \"descending\"}]}, {\"calculate\": \"pbiFormat(datum[''Revenue''],''$#,0,.0K'')\", \"as\": \"lab\"}], \"encoding\": {\"x\": {\"field\": \"Month Start\", \"type\": \"temporal\", \"axis\": {\"format\": \"MMM\", \"formatType\": \"pbiFormat\", \"grid\": false}, \"scale\": {\"padding\": 14}}, \"y\": {\"type\": \"quantitative\", \"axis\": {\"format\": \"$#0,.K\", \"formatType\": \"pbiFormat\", \"tickCount\": 4}}}, \"layer\": [{\"mark\": {\"type\": \"area\", \"interpolate\": \"monotone\", \"fill\": {\"expr\": \"{gradient:''linear'',x1:0,y1:1,x2:0,y2:0,stops:[{offset:0,color:toString(pbiColor(0))+''08''},{offset:1,color:toString(pbiColor(0))+''a6''}]}\"}}, \"encoding\": {\"y\": {\"field\": \"Revenue\", \"type\": \"quantitative\"}}}, {\"mark\": {\"type\": \"line\", \"interpolate\": \"monotone\", \"strokeWidth\": 2, \"strokeDash\": [5, 4], \"color\": {\"expr\": \"pbiColor(1)\"}}, \"encoding\": {\"y\": {\"field\": \"Revenue LY\", \"type\": \"quantitative\"}}}, {\"mark\": {\"type\": \"line\", \"interpolate\": \"monotone\", \"strokeWidth\": 9, \"opacity\": 0.18, \"color\": {\"expr\": \"pbiColor(0)\"}}, \"encoding\": {\"y\": {\"field\": \"Revenue\", \"type\": \"quantitative\"}}}, {\"mark\": {\"type\": \"line\", \"interpolate\": \"monotone\", \"strokeWidth\": 3, \"color\": {\"expr\": \"pbiColor(0)\"}}, \"encoding\": {\"y\": {\"field\": \"Revenue\", \"type\": \"quantitative\"}}}, {\"mark\": {\"type\": \"point\", \"filled\": true, \"size\": 42, \"opacity\": 1, \"color\": {\"expr\": \"pbiColor(0)\"}, \"tooltip\": true}, \"encoding\": {\"y\": {\"field\": \"Revenue\", \"type\": \"quantitative\"}}}, {\"transform\": [{\"filter\": \"datum.r==1\"}], \"layer\": [{\"mark\": {\"type\": \"point\", \"filled\": true, \"size\": 420, \"opacity\": 0.25, \"color\": {\"expr\": \"pbiColor(0)\"}}, \"encoding\": {\"y\": {\"field\": \"Revenue\", \"type\": \"quantitative\"}}}, {\"mark\": {\"type\": \"text\", \"dx\": -18, \"align\": \"right\", \"fontSize\": 15, \"fontWeight\": \"bold\", \"font\": \"Bahnschrift\"}, \"encoding\": {\"y\": {\"field\": \"Revenue\", \"type\": \"quantitative\"}, \"text\": {\"field\": \"lab\"}}}]}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"view\":{\"stroke\":\"transparent\"},\"font\":\"Segoe UI\",\"background\":\"transparent\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontSize\":12,\"labelPadding\":6,\"title\":null,\"labelColor\":\"#b3bfe0\",\"titleColor\":\"#b3bfe0\",\"titleFontWeight\":\"normal\",\"gridColor\":\"#26335f\"},\"legend\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#b3bfe0\"},\"header\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#f3f6ff\"},\"text\":{\"fontSize\":12,\"color\":\"#f3f6ff\"},\"rule\":{\"color\":\"#7483b5\"},\"tick\":{\"color\":\"#f3f6ff\"}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Revenue by month as a shaded line, with last year dashed'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales by month, last year dashed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

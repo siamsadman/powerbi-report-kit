@@ -1,0 +1,6 @@
+"Name","Version","ReadOn","Address","Pattern","Guides"
+"Power BI Desktop (theme schema)","2.160","2026-12-13","https://api.github.com/repos/microsoft/powerbi-desktop-samples/contents/Report%20Theme%20JSON%20Schema","""name""\s*:\s*""reportThemeSchema-(\d+\.\d+)\.json""","themes/theme-files.md; project-files/json-schemas.md; every ""Tested"" mark"
+"powerbi-report-author","0.5.0","2026-12-13","https://registry.npmjs.org/@microsoft%2fpowerbi-report-authoring-cli/latest","""version""\s*:\s*""(\d+\.\d+\.\d+)""","visual-reference/; themes/visual-settings.md; themes/shared-settings.md; project-files/checking-and-tools.md"
+"Power BI authoring guidance","0.3.25","2026-12-14","https://api.github.com/repos/microsoft/skills-for-fabric/releases/latest","""tag_name""\s*:\s*""v(\d+\.\d+\.\d+)""","report/page-design.md; report/page-features.md; report/performance.md; report/writing-visuals.md"
+"Deneb","2.0.1","2026-12-13","https://api.github.com/repos/deneb-viz/deneb/releases/latest","""name""\s*:\s*""deneb\.(\d+\.\d+\.\d+)","visuals/deneb.md; visuals/deneb-examples.md"
+"HTML Content","2.0.0","2026-12-13","https://api.github.com/repos/dm-p/powerbi-visuals-html-content/releases/latest","HTML-Content-Secure\.(\d+\.\d+\.\d+)","visuals/html-content.md"

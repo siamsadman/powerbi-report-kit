@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Orchard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "35f99d7b-2a5d-5e05-8d27-e54ba134c759"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Layouts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f9467899-9ac1-570e-9781-4da8d80d9e88"
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Four subjects, four designs</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#8d9196;font-family:'Segoe UI',sans-serif;padding:24px;display:grid;gap:24px;justify-content:center}
+.intro{width:1280px;max-width:100%;color:#14171a;margin:0;font-size:15px;line-height:1.5}
+.pg{width:1280px;height:720px;position:relative;overflow:hidden;font-size:13px;line-height:1.35}
+svg{display:block;overflow:visible}svg text{font-family:inherit}
+/* 1 Emergency department: a dense night-shift control room. Top tabs, no sidebar, square, state colours only */
+.er{--ok:#4fd08a;--wa:#ffc145;--ba:#ff6b5e;background:#0a1614;color:#e4f1ec;font-family:Bahnschrift,'Segoe UI',sans-serif;display:grid;grid-template-rows:52px 96px minmax(0,1fr);gap:10px;padding:0 14px 14px}
+.er header{display:flex;align-items:center;gap:26px;margin:0 -14px;padding:0 20px;background:#0f211d;border-bottom:1px solid #23413a}
+.er header b{font-size:18px}.er nav{display:flex;gap:4px;height:100%}.er nav span{padding:16px 14px;color:#9dbab0}.er nav .on{color:#fff;box-shadow:inset 0 -3px #4fd08a}
+.er .pn{background:#0f211d;border:1px solid #1d3832;padding:12px 14px;position:relative}
+.er h3{margin:0 0 8px;font-size:14px;font-weight:600}.er h3 small,.er .m{color:#9dbab0;font-weight:400;font-size:12px}
+.er .ks{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.er .ks b{font-size:34px;line-height:1.05;font-weight:600}
+.er .bd{display:grid;grid-template-columns:1fr 356px;grid-template-rows:minmax(0,1fr) 196px;gap:10px}
+.er table{width:100%;border-collapse:collapse}.er td,.er th{padding:6px 6px;border-top:1px solid #1d3832;text-align:right;font-weight:400}.er th{color:#9dbab0;border:0;font-size:12px}.er td:first-child,.er th:first-child{text-align:left}
+.er .beds{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.er .beds i{height:31px;font-style:normal;font-size:11px;display:grid;place-items:center;color:#0a1614;font-weight:600}
+/* 2 City library: big colour blocks, one story read from left to right */
+.lb{background:#fff;color:#1b1640;font-family:'Trebuchet MS','Segoe UI',sans-serif;display:grid;grid-template-columns:416px 1fr;grid-template-rows:432px 1fr}
+.lb>div{padding:28px 32px}.lb .a{background:#ffd23f}.lb .b{background:#f3eefe}.lb .c{background:#1b1640;color:#fff}.lb .d{background:#ff8fa3}
+.lb h1{font-size:43px;line-height:1.03;margin:34px 0 14px;letter-spacing:-1.3px}.lb h3{margin:0 0 12px;font-size:19px}
+.lb .d{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}.lb .bk{height:26px;margin-bottom:5px;display:flex;align-items:center;padding:0 10px;font-size:13px;font-weight:700;background:#1b1640;color:#fff;white-space:nowrap}
+/* 3 Solar farm: one huge chart is the page. Numbers float on it */
+.so{background:linear-gradient(#cfe6f7,#eef6fb 46%,#fdf3dc);color:#12324a;font-family:'Segoe UI',sans-serif}
+.so .fl{position:absolute}.so h1{font-weight:300;font-size:38px;margin:0;letter-spacing:-.8px}.so .pl{background:rgba(255,255,255,.72);border-radius:99px;padding:8px 18px;font-size:14px}
+.so .st{left:40px;right:40px;bottom:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.so .st div{background:rgba(255,255,255,.78);border-radius:20px;padding:14px 18px}.so .st b{font-size:24px;font-weight:300;display:block}
+/* 4 People team: soft, rounded, a friendly question on each card */
+.hr{background:#eef0ea;color:#2b3340;padding:20px;display:grid;grid-template-columns:64px minmax(0,1fr) 270px;gap:18px;font-family:'Segoe UI',sans-serif}
+.hr .rl{background:#fff;border-radius:32px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:18px 0}.hr .rl i{font-style:normal;font-size:20px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}.hr .rl .on{background:#2b3340;color:#fff}
+.hr .mid{display:grid;grid-template-rows:56px 250px 1fr;gap:16px}.hr .cd{background:#fff;border-radius:26px;padding:18px 22px}.hr h1{font-size:28px;margin:0;font-weight:600;letter-spacing:-.5px}.hr h3{margin:0 0 10px;font-size:16px;font-weight:600}
+.hr .sd{background:#dfe6d3;border-radius:26px;padding:20px}.hr .sd .q{background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:10px}
+</style></head><body>
+<p class="intro"><b>Four subjects, four designs. All numbers are made up.</b> These show how far designs can differ. They aren't templates: don't copy them. Notice what each one takes from its subject: the frame, the mood, the main chart and the words.</p>
+<div id="app" style="display:grid;gap:24px"></div>
+<script>
+const T=(x,y,s,a='start',st='')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="${st}">${s}</text>`;
+const svg=(w,h,b)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${b}</svg>`;
+// 1 Emergency department
+const wait=[14,12,9,8,7,9,13,19,26,34,41,47,44,39,36,38,45,58,67,71,66,52,38,27],cap=50;
+const er=()=>{const W=852,H=284,X=h=>40+h*(W-60)/23,Y=v=>H-26-v/80*(H-46);
+ const bars=wait.map((v,h)=>`<rect x="${X(h)-13}" width="26" y="${Y(v)}" height="${Y(0)-Y(v)}" fill="${v>cap?'#ff6b5e':v>40?'#ffc145':'#2f7d69'}"/>${h%3==0?T(X(h),H-6,String(h).padStart(2,'0')+':00','middle','fill:#9dbab0;font-size:12px'):''}`).join('');
+ const ch=svg(W,H,`<rect x="26" width="${W-32}" y="${Y(80)}" height="${Y(cap)-Y(80)}" fill="#ff6b5e" opacity=".1"/>`+bars+`<line x1="26" x2="${W-6}" y1="${Y(cap)}" y2="${Y(cap)}" stroke="#ff6b5e" stroke-width="1.5"/>`+T(30,Y(cap)-7,'Room for 50 patients','start','fill:#ff9d94;font-size:12px')+T(X(19),Y(71)-8,'71','middle','fill:#fff;font-size:17px;font-weight:600'));
+ const b=[...Array(40)].map((_,i)=>{const s=i%13==5?'ba':i%6==2?'wa':i%9==7?'of':'ok';return `<i style="background:${s=='of'?'#24453d':`var(--${s})`};${s=='of'?'color:#9dbab0':''}">${s=='of'?'free':s=='ba'?'6h+':s=='wa'?'4h':i+1}</i>`}).join('');
+ const r=[['Resuscitation',4,'0 min','ok','On time'],['Urgent',23,'38 min','ba','8 min late'],['Standard',31,'96 min','wa','Close'],['Minor injuries',13,'41 min','ok','On time']];
+ return `<div class="pg er"><header><b>St Anne's Emergency</b><nav><span class="on">Last night</span><span>Waiting times</span><span>Beds</span><span>Staffing</span></nav><span style="margin-left:auto" class="m">Friday 18 September, 07:00</span></header>
+ <div class="ks">${[['Patients seen','412','up 9% on a usual Friday','#fff'],['Over room limit','4 hours','17:00 to 21:00','var(--ba)'],['Seen within 4 hours','81%','target 95%','var(--ba)'],['Longest wait','7h 20m','bed on ward 5','var(--wa)'],['Left before being seen','11','3 fewer than usual','var(--ok)']].map(k=>`<div class="pn"><span class="m">${k[0]}</span><br><b style="color:${k[3]}">${k[1]}</b><br><span class="m">${k[2]}</span></div>`).join('')}</div>
+ <div class="bd"><div class="pn"><h3>From 17:00 to 21:00 there were more patients than the rooms can hold <small>patients in the department, by hour</small></h3>${ch}</div>
+ <div class="pn" style="grid-row:span 2"><h3>Beds at 07:00 <small>how long each patient has waited</small></h3><div class="beds" style="grid-template-columns:repeat(5,1fr);gap:7px">${b.replace(/<i style="/g,'<i style="height:52px;font-size:14px;')}</div></div>
+ <div class="pn"><h3>First look by a doctor</h3><table><tr><th>Group</th><th>Patients now</th><th>Usual wait</th><th>Against target</th></tr>${r.map(q=>`<tr><td>${q[0]}</td><td>${q[1]}</td><td>${q[2]}</td><td style="color:var(--${q[3]})">${{ok:'●',wa:'◆',ba:'▲'}[q[3]]} ${q[4]}</td></tr>`).join('')}</table></div></div></div>`};
+// 2 Library
+const lb=()=>{const s=[['Walked in',184,'#1b1640'],['Joined',61,'#5b3df5'],['Borrowed',47,'#ff5c7a'],['Came back',29,'#0b8f74']],H=300,x=i=>14+i*196,h=v=>v/184*236;
+ const f=svg(790,H+30,s.map((r,i)=>{const n=s[i+1],a=H-h(r[1]);return (n?`<path d="M${x(i)+96} ${a}L${x(i+1)} ${H-h(n[1])}V${H}H${x(i)+96}Z" fill="${r[2]}" opacity=".16"/>`:'')+`<rect x="${x(i)}" y="${a}" width="96" height="${h(r[1])}" fill="${r[2]}"/>`+T(x(i),a-12,r[1]+'K','start','font-size:27px;font-weight:700')+T(x(i),H+24,r[0],'start','font-size:16px;font-weight:700')}).join(''));
+ const bk=[['Crime',100],['Children',91],['Cooking',64],['History',52],['Poetry',21]];
+ const hr=[2,5,6,7,9,11,16,19,15,9,4];
+ return `<div class="pg lb"><div class="a"><b style="font-size:17px">Riverside Library</b><h1>One visitor in three becomes a member</h1><p style="font-size:17px;max-width:330px;margin:0">And almost half of the new members come back within a month. After-school hours bring the most.</p></div>
+ <div class="b"><h3>From the front door to a second visit</h3>${f}</div>
+ <div class="c"><h3>What they take home</h3>${bk.map(b=>`<div class="bk" style="width:${b[1]/100*352}px;background:${b[1]>90?'#ffd23f':'#fff'};color:#1b1640">${b[0]}</div>`).join('')}<div style="margin-top:12px;opacity:.85">Crime: 8,140 loans. Bars compare with it.</div></div>
+ <div class="d"><div style="grid-column:span 2"><h3>Busiest from 15:00 to 18:00</h3>${svg(520,176,hr.map((v,i)=>{let o='';for(let k=0;k<v;k++)o+=`<circle cx="${18+i*47}" cy="${148-k*7.4}" r="3.2" fill="#1b1640" opacity="${v>14?1:.45}"/>`;return o+T(18+i*47,170,(9+i)+'','middle','font-size:13px;font-weight:700')}).join(''))}</div>
+ <div><h3>Each dot</h3><p style="margin:0 0 14px;font-size:15px">100 visitors in that hour, on a usual weekday.</p><h3>Next</h3><p style="margin:0;font-size:15px">Open the second desk from 15:30.</p></div></div></div>`};
+// 3 Solar farm
+const so=()=>{const X=h=>(h-5)/16*1280,B=590,P=h=>Math.max(0,Math.sin((h-5.6)/14.6*Math.PI))**1.35*(h>13&&h<14.6?.66:1),Y=h=>B-P(h)*372;let a='',f='';for(let h=5;h<=21;h+=.1){a+=`${X(h).toFixed(1)},${Y(h).toFixed(1)} `;f+=`${X(h).toFixed(1)},${(B-Math.max(0,Math.sin((h-5.6)/14.6*Math.PI))**1.35*372).toFixed(1)} `}
+ return `<div class="pg so">${svg(1280,720,`<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffb21a"/><stop offset="1" stop-color="#ffd978" stop-opacity=".35"/></linearGradient></defs><circle cx="${X(12.9)}" cy="192" r="46" fill="#fff" opacity=".55"/><circle cx="${X(12.9)}" cy="192" r="30" fill="#ffc53d"/><polygon points="0,${B} ${a} 1280,${B}" fill="url(#g)"/><polyline points="${f}" fill="none" stroke="#12324a" stroke-width="1.5" stroke-dasharray="3 5"/><line x1="0" x2="1280" y1="${B}" y2="${B}" stroke="#12324a" stroke-width="1.5"/>`+[8,10,12,14,16,18].map(h=>T(X(h),B-10,h+':00','middle','font-size:13px;fill:#12324a')).join('')+`<line x1="${X(13.8)}" x2="${X(15.95)}" y1="${Y(13.8)}" y2="264" stroke="#12324a"/>`+T(X(16.05),262,'Clouds took 61 MWh','start','font-size:17px;font-weight:600')+T(X(16.05),283,'between 13:00 and 14:30','start','font-size:14px')+T(X(18.2),452,'Dashed: a clear day','start','font-size:14px'))}
+ <div class="fl" style="left:40px;top:32px"><h1>A bright day, with one gap after lunch</h1><p style="margin:8px 0 0;font-size:16px">Valley Solar, Thursday 11 June</p></div>
+ <div class="fl" style="right:40px;top:36px;display:flex;gap:8px"><span class="pl" style="background:#12324a;color:#fff">Day</span><span class="pl">Month</span><span class="pl">Year</span></div>
+ <div class="fl" style="left:40px;top:150px"><div style="font-size:92px;font-weight:200;letter-spacing:-4px;line-height:1">742<span style="font-size:30px;letter-spacing:0"> MWh</span></div><div style="font-size:16px">made today, enough for 25,600 homes</div></div>
+ <div class="fl st">${[['92%','of a clear day'],['98 MW','highest, at 12:54'],['3 of 412','inverters need a visit'],['$51,900','sold to the grid'],['Friday','cloudy, about 480 MWh']].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('')}</div></div>`};
+// 4 People team
+const hr=()=>{const L=[['Sales',18,24,'#e2725b'],['Support',21,16,'#4f8f7b'],['Product',9,8,'#7a8fc9'],['Finance',6,4,'#b59a4c'],['Stores',26,19,'#4f8f7b']];
+ const Y=v=>214-v*6.6;const sl=svg(420,214,`<line x1="90" x2="90" y1="20" y2="196" stroke="#d5d9d0"/><line x1="286" x2="286" y1="20" y2="196" stroke="#d5d9d0"/>`+T(90,12,'2024','middle','font-size:13px;fill:#667')+T(286,12,'2025','middle','font-size:13px;fill:#667')+L.map(r=>{const up=r[2]>r[1],big=Math.abs(r[2]-r[1])>2,c=!big?'#a9b0a6':up?'#d2553b':'#3d8069';return `<line x1="90" y1="${Y(r[1])}" x2="286" y2="${Y(r[2])}" stroke="${c}" stroke-width="${big?4:2}" stroke-linecap="round"/><circle cx="90" cy="${Y(r[1])}" r="5" fill="${c}"/><circle cx="286" cy="${Y(r[2])}" r="5" fill="${c}"/>`+T(78,Y(r[1])+5,r[1]+'%','end','font-size:14px')+T(298,Y(r[2])+5,`${r[0]} ${r[2]}%`,'start',`font-size:14px;font-weight:${big?700:400}`)}).join(''));
+ let pe='';for(let i=0;i<100;i++){const c=i<14?'#d2553b':'#c9d3c2';pe+=`<g transform="translate(${(i%20)*17.4} ${Math.floor(i/20)*34})" fill="${c}"><circle cx="6" cy="5" r="4.6"/><path d="M0 26V17a6 6 0 0 1 12 0v9z"/></g>`}
+ const why=[['Pay',34],['Manager',23],['No next step',21],['Moved away',12],['Other',10]],c=['#2b3340','#4f8f7b','#7a8fc9','#d9b44a','#c9cec4'];let t=0;
+ return `<div class="pg hr"><div class="rl">${['◔','☰','♡','⚙'].map((g,i)=>`<i class="${i?'':'on'}">${g}</i>`).join('')}</div>
+ <div class="mid"><div style="display:flex;justify-content:space-between;align-items:center"><h1>Who is leaving, and can we keep them?</h1><span style="background:#fff;border-radius:99px;padding:9px 18px">All offices, 2025 ▾</span></div>
+ <div style="display:grid;grid-template-columns:388px minmax(0,1fr);gap:16px"><div class="cd"><h3>14 of every 100 people left this year</h3>${svg(350,170,pe)}</div><div class="cd"><h3>Why they left, in their own words</h3><div style="display:flex;height:74px;border-radius:16px;overflow:hidden;margin:18px 0 14px">${why.map((w,i)=>`<div style="width:${w[1]}%;background:${c[i]};color:${i>2?'#2b3340':'#fff'};display:grid;place-items:center;font-size:20px;font-weight:600">${w[1]}%</div>`).join('')}</div><div style="display:flex;font-size:13px">${why.map(w=>`<div style="width:${w[1]}%;text-align:center">${w[0]}</div>`).join('')}</div><p style="margin:20px 0 0;color:#5b6570">From 212 exit interviews. Three in four gave a reason we can change.</p></div></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px"><div class="cd"><h3>Sales got worse. Stores and Support got better</h3>${sl}<p style="margin:14px 0 0;color:#5b6570">Share of each team that left</p></div><div class="cd"><h3>The first year is the risky one</h3>${svg(380,232,[['0–1',41],['1–2',24],['2–3',15],['3–5',12],['5+',8]].map((r,i)=>{const R=Math.sqrt(r[1])*8.2,x=[54,158,238,302,354][i];return `<circle cx="${x}" cy="${176-R}" r="${R}" fill="${i?'#dfe6d3':'#d2553b'}"/>`+T(x,181-R,r[1]+'%','middle',`font-size:${i>2?14:19}px;font-weight:600;fill:${i?'#2b3340':'#fff'}`)+T(x,200,r[0],'middle','font-size:14px')}).join('')+T(200,226,'years at the company, share of leavers','middle','font-size:13px;fill:#5b6570'))}</div></div></div>
+ <div class="sd"><h3 style="font-size:19px">What to do next</h3>${[['Sales, now','Pay is below the market for 31 of 120 people.'],['First 90 days','Give every newcomer a buddy. Support did, and fewer left.'],['Next step talks','One in five saw no future here. Plan a talk twice a year.']].map(q=>`<div class="q"><b>${q[0]}</b><br>${q[1]}</div>`).join('')}<div style="margin-top:22px"><h3>If nothing changes</h3><div style="font-size:54px;font-weight:600;letter-spacing:-2px;line-height:1">$2.1M</div><p style="margin:6px 0 0">to replace people next year, against $1.7M this year.</p></div></div></div>`};
+document.getElementById('app').innerHTML=er()+lb()+so()+hr();
+</script></body></html>

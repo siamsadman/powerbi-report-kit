@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <rect width="1280" height="720" fill="{{canvas}}"/>
+  <rect width="296" height="720" fill="{{accent}}"/>
+  <!-- Lines instead of boxes: one thick line under the heading, thin ones between the parts -->
+  <rect x="320" y="104" width="936" height="3" fill="{{text}}"/>
+  <path d="M320 408H1256M884 124V392" stroke="{{border}}" stroke-width="1" fill="none"/>
+</svg>

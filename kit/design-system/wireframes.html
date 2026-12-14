@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Wireframes</title>
+<style>
+body{margin:0;padding:24px;background:#eee;font:15px/1.4 'Segoe UI',sans-serif;color:#222}
+h1{font-size:22px;margin:0 0 4px}p{margin:0 0 18px}
+#all{display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:22px}
+figure{margin:0}figure.big{grid-column:1/-1}figcaption{margin-bottom:8px}figcaption span{display:block;color:#555}
+svg{width:100%;display:block;background:#fff;border:1px solid #999;cursor:zoom-in}figure.big svg{cursor:zoom-out}
+.err{color:#b00020;font-weight:600}
+</style></head><body>
+<h1 id="t"></h1><p id="s"></p><div id="all"></div>
+<script>
+/* Outlines only: what is on the page, and where. Not how it looks: no charts, colours or card styles. Those come in the designs.
+   Copy this file to Outputs/_work/<report name>/planning/wireframes-1.html and change only the part between the two lines.
+   PAGE is the size of the page in Power BI: [1280, 720] for a laptop, [1920, 1080] for a wall screen,
+   [794, 1123] for A4 paper, [320, 900] for a phone (as high as needed).
+   A part: { k: kind, b: [left, top, width, height], t: name, s: what's in it, no: pool line }.
+   Kinds: logo menu filter title heading text kpi chart table map | block (a band or sidebar behind other parts)
+   menu: n = page names, up: 1 = names under each other. It can be a bar on top, a sidebar, or anywhere else.
+   Every page needs a title: t = what the page is about, s = its question, period and filters.
+   Space: 24 between groups (KPIs and charts), 16 inside a group.
+   The positions are the ones for the design and for visual.json later. */
+// ------------------------------------------------------------------ change from here
+const PAGE = [1280, 720];
+const TITLE = 'Sample shop, page 1: How are we doing?';
+const NAMES = ['Overview', 'Products', 'Orders'];
+const head = { t: 'Sales summary', s: 'How are we doing? 2025, all products' };
+const W = [
+  { name: 'Full dashboard, menu on top', why: 'For people who look often', parts: [
+    { k: 'logo', b: [24, 16, 120, 40] }, { k: 'menu', b: [160, 16, 420, 40], n: NAMES }, { k: 'filter', b: [896, 12, 172, 48], t: 'Year' }, { k: 'filter', b: [1084, 12, 172, 48], t: 'Category' },
+    { k: 'title', b: [24, 68, 1232, 32], ...head },
+    ...[['Sales', 1], ['Profit', 2], ['Margin', 3], ['Target reached', 10]].map((x, i) => ({ k: 'kpi', b: [24 + i * 312, 112, 296, 104], t: x[0], s: 'with last year', no: x[1] })),
+    { k: 'chart', b: [24, 240, 808, 224], t: 'Sales by month', s: 'this year and last year', no: 4 }, { k: 'chart', b: [848, 240, 408, 224], t: 'Share by group', no: 11 },
+    { k: 'chart', b: [24, 480, 400, 216], t: 'Best sellers', s: 'with growth', no: 5 }, { k: 'chart', b: [440, 480, 400, 216], t: 'Each month against its target', no: 7 }, { k: 'text', b: [856, 480, 400, 216], t: 'What to know', s: 'three findings in words', no: 9 }] },
+  { name: 'Full dashboard, menu at the side', why: 'The same parts, with more height for the charts', parts: [
+    { k: 'block', b: [0, 0, 184, 720] }, { k: 'logo', b: [16, 20, 152, 40] }, { k: 'menu', b: [16, 88, 152, 132], n: NAMES, up: 1 }, { k: 'filter', b: [896, 12, 172, 48], t: 'Year' }, { k: 'filter', b: [1084, 12, 172, 48], t: 'Category' },
+    { k: 'title', b: [208, 24, 664, 32], ...head },
+    ...[['Sales', 1], ['Profit', 2], ['Margin', 3], ['Target reached', 10]].map((x, i) => ({ k: 'kpi', b: [208 + i * 266, 76, 250, 112], t: x[0], s: 'with last year', no: x[1] })),
+    { k: 'chart', b: [208, 212, 664, 244], t: 'Sales by month', s: 'this year and last year', no: 4 }, { k: 'chart', b: [888, 212, 368, 244], t: 'Share by group', no: 11 },
+    { k: 'table', b: [208, 472, 664, 224], t: 'Products', s: 'sales, change, target', no: 5 }, { k: 'text', b: [888, 472, 368, 224], t: 'What to know', s: 'three findings in words', no: 9 }] },
+  { name: 'Story first', why: 'For readers who want the answer, then the proof', parts: [
+    { k: 'logo', b: [24, 16, 120, 40] }, { k: 'menu', b: [160, 16, 420, 40], n: NAMES }, { k: 'filter', b: [1084, 12, 172, 48], t: 'Year' }, { k: 'title', b: [24, 68, 1232, 32], ...head },
+    { k: 'heading', b: [24, 112, 360, 120], t: 'Main finding', s: 'one sentence', no: 8 }, { k: 'kpi', b: [24, 248, 360, 120], t: 'Sales', s: 'with last year', no: 1 }, { k: 'text', b: [24, 392, 360, 304], t: 'What happened', s: 'the story in three steps', no: 9 },
+    { k: 'chart', b: [408, 112, 848, 336], t: 'Sales by month', s: 'the proof, biggest part', no: 4 }, { k: 'chart', b: [408, 464, 416, 232], t: 'Products', no: 5 }, { k: 'chart', b: [840, 464, 416, 232], t: 'What added, what took away', no: 6 }] },
+  { name: 'One big picture', why: 'For a screen in the shop, or the first slide of a meeting', parts: [
+    { k: 'logo', b: [40, 24, 120, 40] }, { k: 'title', b: [184, 28, 1056, 32], ...head }, { k: 'kpi', b: [40, 88, 520, 200], t: 'Sales', s: 'very large', no: 1 }, { k: 'heading', b: [584, 88, 656, 200], t: 'Main finding', s: 'one sentence', no: 8 },
+    { k: 'chart', b: [40, 312, 1200, 264], t: 'Sales by month', no: 4 }, ...['Cake', 'Bread', 'Coffee', 'Juice'].map((p, i) => ({ k: 'kpi', b: [40 + i * 304, 600, 288, 88], t: p, no: 5 }))] }
+];
+// ------------------------------------------------------------------ to here
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const tx = (x, y, s, z = 14, o = {}) => `<text x="${x}" y="${y}" font-size="${z}" font-family="Segoe UI" fill="${o.c || '#333'}" font-weight="${o.w || 400}" text-anchor="${o.a || 'start'}">${esc(s)}</text>`;
+const rc = (x, y, w, h, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#777" ${o}/>`;
+const wrap = (s, w, z) => { const n = Math.max(4, Math.floor(w / (z * .56))), L = ['']; String(s).split(' ').forEach(q => { const l = L[L.length - 1]; if ((l + ' ' + q).trim().length > n && l) L.push(q); else L[L.length - 1] = (l + ' ' + q).trim(); }); return L; };
+const KIND = { kpi: 'KPI', chart: 'Chart', table: 'Table', map: 'Map', text: 'Text', heading: 'Text' };
+function part(p) {
+  const [x, y, w, h] = p.b, tag = p.no ? `<title>Pool line ${p.no}</title>` : '';
+  if (p.k === 'block') return rc(x, y, w, h, 'stroke-dasharray="8 6"');
+  if (p.k === 'logo') return rc(x, y, w, h) + tx(x + w / 2, y + h / 2 + 5, 'Logo', 14, { a: 'middle' });
+  if (p.k === 'filter') return rc(x, y, w, h) + tx(x + 12, y + h / 2 + 5, `Filter: ${p.t}`);
+  if (p.k === 'menu') { const n = p.n, c = (p.up ? h : w) / n.length; return rc(x, y, w, h) + n.map((a, i) => tx(p.up ? x + 12 : x + c * (i + .5), p.up ? y + c * (i + .5) + 5 : y + h / 2 + 5, a, 14, { a: p.up ? 'start' : 'middle' })).join(''); }
+  if (p.k === 'title') { const o = lines(p); return o.map((l, i) => tx(x, y + 20 + i * 22, l[0], l[1], l[1] > 14 ? { w: 700 } : { c: '#666' })).join('') + (o.one ? tx(x + (p.t || '').length * 11.5 + 14, y + 20, p.s || '', 14, { c: '#666' }) : ''); }
+  const T = wrap(p.t || '', w - 24, 16), S = wrap(p.s || '', w - 24, 13); // every other part is a box with its name, what's in it, and what kind of part it is
+  return tag + rc(x, y, w, h) + T.map((l, i) => tx(x + 12, y + 24 + i * 20, l, 16, { w: 600 })).join('') + S.map((l, i) => tx(x + 12, y + 24 + T.length * 20 + i * 17, l, 13, { c: '#666' })).join('') + tx(x + w - 10, y + h - 10, KIND[p.k] || 'Chart', 12, { a: 'end', c: '#888' });
+}
+function lines(p) { const one = (p.t || '').length * 11.5 + (p.s || '').length * 7.2 + 14 <= p.b[2], o = wrap(p.t || '', p.b[2], 20).map(l => [l, 20]); if (!one) o.push(...wrap(p.s || '', p.b[2], 14).map(l => [l, 14])); o.one = one; return o; }
+function check(f) { // no title, too little space, parts that stick out of the page or cover each other
+  const q = f.parts.filter(p => p.k !== 'block'), e = [], nm = p => p.t || p.k, side = (a, c) => a[0] < c[0] + c[2] && c[0] < a[0] + a[2];
+  if (!q.some(p => p.k === 'title' && p.t && p.s)) e.push('No page title with a subtitle (kind: title)');
+  q.filter(p => p.k === 'kpi').forEach(c => q.filter(p => p.k in KIND && !['kpi', 'text', 'heading'].includes(p.k)).forEach(p => { const d = p.b[1] - c.b[1] - c.b[3]; if (d >= 0 && d < 24 && side(p.b, c.b)) e.push(`Only ${d} between ${nm(c)} and ${nm(p)}. Groups need 24`); }));
+  q.forEach((a, i) => { const [x, y, w, h] = a.b;
+    if (x < 0 || y < 0 || x + w > PAGE[0] || y + h > PAGE[1]) e.push(`${nm(a)} sticks out`);
+    if (a.k === 'title' && lines(a).length * 22 > h + 4) e.push('The title needs a higher box');
+    q.slice(i + 1).forEach(c => { if (side(a.b, c.b) && y < c.b[1] + c.b[3] && c.b[1] < y + h) e.push(`${nm(a)} and ${nm(c)} overlap`); }); });
+  return e;
+}
+document.title = TITLE; document.getElementById('t').textContent = TITLE;
+document.getElementById('s').textContent = 'Only what is on the page, and where. How it looks, also the charts and cards, comes in the next step. Click one to make it bigger.';
+document.getElementById('all').innerHTML = W.map((f, i) => { const e = check(f), no = [...new Set(f.parts.map(p => p.no).filter(Boolean).flat())].sort((a, b) => a - b);
+  return `<figure onclick="this.classList.toggle('big')"><figcaption><b>${String.fromCharCode(65 + i)}. ${esc(f.name)}</b><span>${esc(f.why)}. Pool lines ${no.join(', ')}</span>${e.map(x => `<span class="err">${esc(x)}</span>`).join('')}</figcaption><svg viewBox="0 0 ${PAGE[0]} ${PAGE[1]}" style="max-width:${PAGE[0] < PAGE[1] ? PAGE[0] * 1.2 : 9999}px" role="img" aria-label="${esc(f.name)}">${f.parts.map(part).join('')}</svg></figure>`; }).join('');
+</script></body></html>

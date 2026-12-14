@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Layouts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f5fbf5d-0ed8-5f29-90e1-4d23af177028"
+  }
+}

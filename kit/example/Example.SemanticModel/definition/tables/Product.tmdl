@@ -1,0 +1,38 @@
+/// One row per product
+table Product
+
+	column 'Product Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Product Key
+
+	column Product
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Product
+
+	column Category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Category
+
+	hierarchy 'Product Hierarchy'
+
+		level Category
+			column: Category
+
+		level Product
+			column: Product
+
+	partition Product = m
+		mode: import
+		source =
+				let
+					Source = #table(
+						type table [#"Product Key" = Int64.Type, Product = text, Category = text],
+						{{1, "Tea", "Drinks"}, {2, "Coffee", "Drinks"}, {3, "Juice", "Drinks"}, {4, "Bread", "Food"}, {5, "Cheese", "Food"}, {6, "Cake", "Food"}}
+					)
+				in
+					Source

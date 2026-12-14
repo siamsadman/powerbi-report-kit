@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "months",
+  "position": {
+    "x": 892,
+    "y": 116,
+    "z": 5000,
+    "height": 284,
+    "width": 364,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Calendar.Month",
+              "nativeQueryRef": "Month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Month Number"
+                }
+              },
+              "queryRef": "Calendar.Month Number",
+              "nativeQueryRef": "Month Number"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "Sales.Revenue",
+              "nativeQueryRef": "Revenue"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\": {\"name\": \"dataset\"}, \"transform\": [{\"joinaggregate\": [{\"op\": \"mean\", \"field\": \"Revenue\", \"as\": \"a\"}]}, {\"calculate\": \"datum[''Revenue'']-datum.a\", \"as\": \"d\"}, {\"calculate\": \"0\", \"as\": \"z\"}, {\"window\": [{\"op\": \"rank\", \"as\": \"hi\"}], \"sort\": [{\"field\": \"d\", \"order\": \"descending\"}]}, {\"window\": [{\"op\": \"rank\", \"as\": \"lo\"}], \"sort\": [{\"field\": \"d\", \"order\": \"ascending\"}]}, {\"calculate\": \"datum[''Month'']+'' ''+pbiFormat(datum.d,''+$#,0,.0K;-$#,0,.0K'')\", \"as\": \"t\"}], \"encoding\": {\"y\": {\"field\": \"Month\", \"type\": \"ordinal\", \"sort\": {\"field\": \"Month Number\"}, \"axis\": {\"labelFontSize\": 12, \"grid\": false}}}, \"layer\": [{\"mark\": {\"type\": \"rule\", \"strokeWidth\": 3}, \"encoding\": {\"x\": {\"field\": \"z\", \"type\": \"quantitative\", \"axis\": null, \"scale\": {\"padding\": 14}}, \"x2\": {\"field\": \"d\"}, \"color\": {\"condition\": {\"test\": \"datum.d<0\", \"value\": {\"expr\": \"pbiColor(''bad'')\"}}, \"value\": {\"expr\": \"pbiColor(''good'')\"}}}}, {\"mark\": {\"type\": \"circle\", \"size\": 120, \"opacity\": 1, \"tooltip\": true}, \"encoding\": {\"x\": {\"field\": \"d\", \"type\": \"quantitative\"}, \"color\": {\"condition\": {\"test\": \"datum.d<0\", \"value\": {\"expr\": \"pbiColor(''bad'')\"}}, \"value\": {\"expr\": \"pbiColor(''good'')\"}}}}, {\"transform\": [{\"filter\": \"datum.hi==1 && datum.d>0\"}], \"mark\": {\"type\": \"text\", \"align\": \"right\", \"dx\": -10, \"fontWeight\": \"bold\", \"fontSize\": 13}, \"encoding\": {\"x\": {\"field\": \"z\", \"type\": \"quantitative\"}, \"text\": {\"field\": \"t\"}}}, {\"transform\": [{\"filter\": \"datum.lo==1 && datum.d<0\"}], \"mark\": {\"type\": \"text\", \"align\": \"left\", \"dx\": 10, \"fontWeight\": \"bold\", \"fontSize\": 13}, \"encoding\": {\"x\": {\"field\": \"z\", \"type\": \"quantitative\"}, \"text\": {\"field\": \"t\"}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"view\":{\"stroke\":\"transparent\"},\"font\":\"Segoe UI\",\"background\":\"transparent\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontSize\":12,\"labelPadding\":6,\"title\":null,\"labelColor\":\"#56615b\",\"titleColor\":\"#56615b\",\"titleFontWeight\":\"normal\",\"gridColor\":\"#e0d8c7\"},\"legend\":{\"labelColor\":\"#56615b\",\"labelFontSize\":12,\"title\":null},\"header\":{\"labelColor\":\"#1f2b27\",\"labelFontSize\":12,\"title\":null},\"text\":{\"color\":\"#1f2b27\",\"fontSize\":12},\"rule\":{\"color\":\"#8b8a7c\"},\"tick\":{\"color\":\"#1f2b27\"}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Each month above or below the average month'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Months against the average'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "map",
+  "position": {
+    "x": 856,
+    "y": 92,
+    "z": 6000,
+    "height": 380,
+    "width": 400,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "deneb7E15AEF80B9E4D4F8E12924291ECE89A",
+    "query": {
+      "queryState": {
+        "dataset": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Product"
+                    }
+                  },
+                  "Property": "Product"
+                }
+              },
+              "queryRef": "Product.Product",
+              "nativeQueryRef": "Product"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue"
+                }
+              },
+              "queryRef": "Sales.Revenue",
+              "nativeQueryRef": "Revenue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Revenue Growth"
+                }
+              },
+              "queryRef": "Sales.Revenue Growth",
+              "nativeQueryRef": "Revenue Growth"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Profit"
+                }
+              },
+              "queryRef": "Sales.Profit",
+              "nativeQueryRef": "Profit"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "vega": [
+        {
+          "properties": {
+            "jsonSpec": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"data\": {\"name\": \"dataset\"}, \"encoding\": {\"x\": {\"field\": \"Revenue\", \"type\": \"quantitative\", \"scale\": {\"zero\": false, \"padding\": 46}, \"axis\": {\"format\": \"$#0,.K\", \"formatType\": \"pbiFormat\", \"tickCount\": 4, \"title\": \"Sales\"}}, \"y\": {\"field\": \"Revenue Growth\", \"type\": \"quantitative\", \"scale\": {\"padding\": 40}, \"axis\": {\"format\": \"+0%;-0%;0%\", \"formatType\": \"pbiFormat\", \"tickCount\": 4, \"title\": \"Growth on last year\"}}}, \"resolve\": {\"scale\": {\"size\": \"independent\"}}, \"layer\": [{\"mark\": {\"type\": \"circle\", \"opacity\": 0.22}, \"encoding\": {\"size\": {\"field\": \"Profit\", \"type\": \"quantitative\", \"legend\": null, \"scale\": {\"range\": [1600, 5200]}}, \"color\": {\"field\": \"Product\", \"type\": \"nominal\", \"scale\": {\"scheme\": \"pbiColorNominal\"}, \"legend\": null}}}, {\"mark\": {\"type\": \"circle\", \"opacity\": 1, \"tooltip\": true}, \"encoding\": {\"size\": {\"field\": \"Profit\", \"type\": \"quantitative\", \"legend\": null, \"scale\": {\"range\": [400, 2200]}}, \"color\": {\"field\": \"Product\", \"type\": \"nominal\", \"scale\": {\"scheme\": \"pbiColorNominal\"}, \"legend\": null}}}, {\"mark\": {\"type\": \"text\", \"fontSize\": 13, \"fontWeight\": \"bold\", \"dy\": 42}, \"encoding\": {\"text\": {\"field\": \"Product\"}}}]}'"
+                }
+              }
+            },
+            "jsonConfig": {
+              "expr": {
+                "Literal": {
+                  "Value": "'{\"view\":{\"stroke\":\"transparent\"},\"font\":\"Segoe UI\",\"background\":\"transparent\",\"axis\":{\"domain\":false,\"ticks\":false,\"labelFontSize\":12,\"labelPadding\":6,\"title\":null,\"labelColor\":\"#b3bfe0\",\"titleColor\":\"#b3bfe0\",\"titleFontWeight\":\"normal\",\"gridColor\":\"#26335f\"},\"legend\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#b3bfe0\"},\"header\":{\"labelFontSize\":12,\"title\":null,\"labelColor\":\"#f3f6ff\"},\"text\":{\"fontSize\":12,\"color\":\"#f3f6ff\"},\"rule\":{\"color\":\"#7483b5\"},\"tick\":{\"color\":\"#f3f6ff\"}}'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Products by sales and growth, bubble size is profit'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales and growth, sized by profit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="a"><stop offset="0" stop-color="{{glowA}}" stop-opacity="0.55"/><stop offset="1" stop-color="{{glowA}}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="b"><stop offset="0" stop-color="{{glowB}}" stop-opacity="0.4"/><stop offset="1" stop-color="{{glowB}}" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="{{canvas}}"/>
+  <ellipse cx="1120" cy="20" rx="520" ry="330" fill="url(#a)"/>
+  <ellipse cx="300" cy="720" rx="520" ry="300" fill="url(#b)"/>
+  <rect width="184" height="720" fill="{{sidebar}}"/>
+  <!-- Logo and name: replace with the company's -->
+  <g transform="translate(20 24)"><rect width="36" height="36" rx="10" fill="{{accent}}"/><path d="M9 25V17M15 25V11M21 25V14M27 25V8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></g>
+  <text x="66" y="48" font-family="Bahnschrift, Segoe UI" font-size="17" font-weight="600" fill="#ffffff">Fresh Foods</text>
+  <!-- One icon per page, in page order. The buttons are 40 high and 8 apart, from y = 92 -->
+  <g fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(24 103)"><rect width="7" height="7" rx="1.5"/><rect x="11" width="7" height="7" rx="1.5"/><rect y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></g>
+    <g transform="translate(24 151)"><path d="M9 0L18 4.5V13.5L9 18L0 13.5V4.5ZM0 4.5L9 9L18 4.5M9 9V18"/></g>
+  </g>
+</svg>

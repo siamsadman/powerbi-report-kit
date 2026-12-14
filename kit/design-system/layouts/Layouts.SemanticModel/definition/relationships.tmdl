@@ -1,0 +1,7 @@
+relationship 'Sales to Product'
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 'Sales to Calendar'
+	fromColumn: Sales.Date
+	toColumn: Calendar.Date
