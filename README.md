@@ -237,6 +237,10 @@ AI makes mistakes. **Check the important numbers yourself before you share a rep
 
 Open an issue. Say what you asked, what you got, and which AI you used. A picture helps a lot. **Please don't share private data.**
 
+## How it was made
+
+I (Siam Sadman) led the project: the goal, the process, the design rules, and the tests, where I played the user. Claude, Anthropic's AI assistant, wrote most of the files, guides and scripts in Claude Code, and ran the technical checks. I decided what went in. Commits made with Claude name it as co-author.
+
 ## Licence
 
 MIT, see [LICENSE](LICENSE). Parts made by others are listed in [CREDITS.md](CREDITS.md).

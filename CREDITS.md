@@ -2,6 +2,10 @@
 
 What this kit uses from others. Licences were read on 2026-12-14.
 
+## Who made it
+
+Most files, guides and scripts were written by Claude (Anthropic) in Claude Code, directed and tested by Siam Sadman.
+
 ## In this folder
 
 | What | From | Licence |
